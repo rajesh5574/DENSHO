@@ -1,0 +1,398 @@
+<!-- ── DOCS HERO ── -->
+<section class="docs-hero">
+  <div class="docs-hero-bg">
+    <div class="dh-orb dh-orb-1"></div>
+    <div class="dh-orb dh-orb-2"></div>
+  </div>
+  <div class="container-xl position-relative">
+    <div class="docs-hero-inner">
+      <span class="badge-densho reveal">Documentation</span>
+      <h1 class="docs-hero-h1 reveal delay-1">
+        Everything you need<br>
+        <span class="docs-grad">to build with Densho.</span>
+      </h1>
+      <p class="docs-hero-sub reveal delay-2">
+        Step by step guides, configuration references,
+        limitations and honest pros and cons.
+      </p>
+      <div class="docs-hero-chips reveal delay-3">
+        <span class="dhc" *ngFor="let s of sections"
+          (click)="scrollTo(s.id)">
+          {{ s.icon }} {{ s.label }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOCS BODY ── -->
+<div class="docs-body">
+  <div class="container-xl">
+    <div class="docs-layout">
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="docs-sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-label">On this page</div>
+          <nav class="sidebar-nav">
+            <a class="sidebar-link"
+              *ngFor="let s of sections"
+              [class.active]="activeSection === s.id"
+              (click)="scrollTo(s.id)">
+              <span class="sl-icon">{{ s.icon }}</span>
+              <span>{{ s.label }}</span>
+            </a>
+          </nav>
+          <div class="sidebar-cta">
+            <p>Ready to build?</p>
+            <a routerLink="/download" class="btn-densho-primary sidebar-dl-btn">
+              Download Free
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── CONTENT ── -->
+      <main class="docs-content">
+
+        <!-- Getting Started -->
+        <section class="doc-section reveal" id="getting-started">
+          <div class="ds-header">
+            <span class="ds-icon">🚀</span>
+            <div>
+              <h2 class="ds-title">Getting Started</h2>
+              <p class="ds-subtitle">From zero to your first desktop app in minutes.</p>
+            </div>
+          </div>
+
+          <div class="ds-steps">
+            <div class="dss-item">
+              <div class="dss-num">1</div>
+              <div class="dss-body">
+                <h4>Download Densho</h4>
+                <p>Visit the <a routerLink="/download" class="doc-link">download page</a> and grab the latest Densho installer for Windows. Run the installer — it takes under a minute.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">2</div>
+              <div class="dss-body">
+                <h4>Launch Densho</h4>
+                <p>Open Densho from your desktop or Start menu. You will see the main builder screen with two mode options — URL and Folder.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">3</div>
+              <div class="dss-body">
+                <h4>Choose your mode</h4>
+                <p>Select URL mode if you want to wrap a live website, or Folder mode if you want to bundle a local project. See the sections below for full details on each mode.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">4</div>
+              <div class="dss-body">
+                <h4>Configure and Build</h4>
+                <p>Enter your app name, upload your icon, set your output path, and hit Build. Densho handles the rest and streams live logs as it works.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-callout success">
+            <span class="dc-icon">✅</span>
+            <div>
+              <strong>No terminal required.</strong>
+              Densho handles all the Electron and Node.js commands internally. You never need to open a terminal.
+            </div>
+          </div>
+        </section>
+
+        <!-- URL Mode -->
+        <section class="doc-section reveal" id="url-mode">
+          <div class="ds-header">
+            <span class="ds-icon">🌐</span>
+            <div>
+              <h2 class="ds-title">URL Mode</h2>
+              <p class="ds-subtitle">Wrap any live website into a native Windows app.</p>
+            </div>
+          </div>
+
+          <p class="ds-body-text">
+            URL mode creates an Electron application that loads your specified URL inside a native desktop window.
+            Think of it as a dedicated browser window for your web app — packaged as a real <code>.exe</code>.
+          </p>
+
+          <div class="ds-steps">
+            <div class="dss-item">
+              <div class="dss-num">1</div>
+              <div class="dss-body">
+                <h4>Select URL Mode</h4>
+                <p>On the builder screen, choose URL Mode from the two options.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">2</div>
+              <div class="dss-body">
+                <h4>Enter your URL</h4>
+                <p>Paste the full URL of your web application — e.g. <code>https://myapp.com</code>. Make sure it includes the protocol (https://).</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">3</div>
+              <div class="dss-body">
+                <h4>Set app name and icon</h4>
+                <p>Enter a name for your desktop app and optionally upload a <code>.png</code> icon. Recommended icon size is 256x256px.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">4</div>
+              <div class="dss-body">
+                <h4>Choose output path</h4>
+                <p>Select the folder where your <code>.exe</code> will be saved once the build completes.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">5</div>
+              <div class="dss-body">
+                <h4>Build</h4>
+                <p>Click Build. Watch the live console as Densho generates and packages your desktop app. Typically takes 2–5 minutes depending on your machine.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-callout warning">
+            <span class="dc-icon">⚠️</span>
+            <div>
+              <strong>Internet required at runtime.</strong>
+              The generated app will need an active internet connection to load your URL each time it is opened.
+            </div>
+          </div>
+        </section>
+
+        <!-- Folder Mode -->
+        <section class="doc-section reveal" id="folder-mode">
+          <div class="ds-header">
+            <span class="ds-icon">📂</span>
+            <div>
+              <h2 class="ds-title">Folder Mode</h2>
+              <p class="ds-subtitle">Bundle your local project into a fully offline executable.</p>
+            </div>
+          </div>
+
+          <p class="ds-body-text">
+            Folder mode copies your built web project files directly into the Electron package.
+            The resulting <code>.exe</code> works completely offline — no internet connection needed at runtime.
+          </p>
+
+          <div class="ds-callout info">
+            <span class="dc-icon">📌</span>
+            <div>
+              <strong>Requirement:</strong>
+              Your project folder must contain an <code>index.html</code> at the root level. This is the entry point Densho will load.
+            </div>
+          </div>
+
+          <div class="ds-steps">
+            <div class="dss-item">
+              <div class="dss-num">1</div>
+              <div class="dss-body">
+                <h4>Build your project first</h4>
+                <p>Run your project's production build command — e.g. <code>ng build</code>, <code>npm run build</code>, or <code>vite build</code>. Point Densho to the output <code>dist/</code> folder.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">2</div>
+              <div class="dss-body">
+                <h4>Select Folder Mode</h4>
+                <p>Choose Folder Mode on the builder screen and click Browse to select your built project folder.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">3</div>
+              <div class="dss-body">
+                <h4>Configure your app</h4>
+                <p>Set your app name, icon, and output path — same as URL mode.</p>
+              </div>
+            </div>
+            <div class="dss-item">
+              <div class="dss-num">4</div>
+              <div class="dss-body">
+                <h4>Build</h4>
+                <p>Click Build. Densho copies your files, generates the Electron wrapper, and packages everything into a single <code>.exe</code> installer.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-callout success">
+            <span class="dc-icon">✅</span>
+            <div>
+              <strong>Fully offline output.</strong>
+              The generated app runs entirely on the user's machine — no internet, no server, no external dependency.
+            </div>
+          </div>
+        </section>
+
+        <!-- Configuration -->
+        <section class="doc-section reveal" id="configuration">
+          <div class="ds-header">
+            <span class="ds-icon">⚙️</span>
+            <div>
+              <h2 class="ds-title">Configuration</h2>
+              <p class="ds-subtitle">Every option explained.</p>
+            </div>
+          </div>
+
+          <div class="config-table">
+            <div class="ct-row ct-header">
+              <div>Option</div>
+              <div>Required</div>
+              <div>Description</div>
+            </div>
+            <div class="ct-row">
+              <div class="ct-key">App Name</div>
+              <div><span class="ct-req yes">Required</span></div>
+              <div class="ct-desc">The name displayed on the window title bar, taskbar, and installer. Use a clean, professional name.</div>
+            </div>
+            <div class="ct-row">
+              <div class="ct-key">URL / Folder</div>
+              <div><span class="ct-req yes">Required</span></div>
+              <div class="ct-desc">The source of your app. Either a full https:// URL or a path to your built project folder containing index.html.</div>
+            </div>
+            <div class="ct-row">
+              <div class="ct-key">Icon</div>
+              <div><span class="ct-req no">Optional</span></div>
+              <div class="ct-desc">A .png file for your app icon. Recommended 256x256px. If omitted, Densho uses a default icon.</div>
+            </div>
+            <div class="ct-row">
+              <div class="ct-key">Output Path</div>
+              <div><span class="ct-req yes">Required</span></div>
+              <div class="ct-desc">The folder where your finished .exe file will be saved. Choose any location on your machine.</div>
+            </div>
+            <div class="ct-row">
+              <div class="ct-key">Window Size</div>
+              <div><span class="ct-req no">Optional</span></div>
+              <div class="ct-desc">Default launch size of the app window in pixels. Defaults to 1280x800 if not specified.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pros and Cons -->
+        <section class="doc-section reveal" id="pros-cons">
+          <div class="ds-header">
+            <span class="ds-icon">⚖️</span>
+            <div>
+              <h2 class="ds-title">Pros & Cons</h2>
+              <p class="ds-subtitle">An honest look at what Densho does well and where it has limits.</p>
+            </div>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros-card">
+              <div class="pc-header">
+                <span class="pc-icon">✅</span>
+                <h4>Strengths</h4>
+              </div>
+              <ul class="pc-list">
+                <li>Runs entirely on your local machine — no cloud, no server</li>
+                <li>Folder mode produces fully offline desktop apps</li>
+                <li>Zero Densho branding on the output — fully yours</li>
+                <li>Real Windows .exe output — not a shortcut or wrapper script</li>
+                <li>No account or login required</li>
+                <li>Works with any web stack that builds to HTML/JS/CSS</li>
+                <li>Live build console for full transparency</li>
+                <li>Free with no usage limits</li>
+              </ul>
+            </div>
+            <div class="pc-card cons-card">
+              <div class="pc-header">
+                <span class="pc-icon">⚠️</span>
+                <h4>Limitations</h4>
+              </div>
+              <ul class="pc-list">
+                <li>Output .exe is 80–150MB due to bundled Electron runtime</li>
+                <li>URL mode requires internet at runtime — always</li>
+                <li>Some websites block Electron rendering (CSP, X-Frame-Options)</li>
+                <li>Currently Windows only — Mac and Linux planned</li>
+                <li>Generated apps are unsigned — some antivirus tools may flag them</li>
+                <li>No auto-update mechanism in generated apps (yet)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Limitations -->
+        <section class="doc-section reveal" id="limitations">
+          <div class="ds-header">
+            <span class="ds-icon">⚠️</span>
+            <div>
+              <h2 class="ds-title">Known Limitations</h2>
+              <p class="ds-subtitle">What to expect and how to work around it.</p>
+            </div>
+          </div>
+
+          <div class="limit-list">
+            <div class="limit-item">
+              <div class="limit-icon">📦</div>
+              <div class="limit-body">
+                <h4>Large output file size</h4>
+                <p>All Electron apps bundle a full browser runtime. Expect 80–150MB per app. This is the same for VS Code, Slack, Discord and all other Electron-based tools. There is no way around this with the current architecture.</p>
+              </div>
+            </div>
+            <div class="limit-item">
+              <div class="limit-icon">🔒</div>
+              <div class="limit-body">
+                <h4>Site security restrictions (URL Mode)</h4>
+                <p>Some websites use security headers like <code>X-Frame-Options: DENY</code> or strict <code>Content-Security-Policy</code> rules that prevent them from loading inside an Electron window. If a site works in a normal browser but not in URL mode, this is likely the cause.</p>
+              </div>
+            </div>
+            <div class="limit-item">
+              <div class="limit-icon">🛡️</div>
+              <div class="limit-body">
+                <h4>Unsigned executable warnings</h4>
+                <p>Without a code signing certificate, some antivirus software or Windows SmartScreen may show a warning when running the generated .exe. This is expected for unsigned software. Code signing support is on the Densho roadmap.</p>
+              </div>
+            </div>
+            <div class="limit-item">
+              <div class="limit-icon">🖥️</div>
+              <div class="limit-body">
+                <h4>Windows only (currently)</h4>
+                <p>Densho currently generates Windows .exe files only. Mac (.dmg) and Linux (AppImage) support is planned for a future release.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="doc-section reveal" id="faq">
+          <div class="ds-header">
+            <span class="ds-icon">💬</span>
+            <div>
+              <h2 class="ds-title">FAQ</h2>
+              <p class="ds-subtitle">Quick answers to common questions.</p>
+            </div>
+          </div>
+
+          <div class="doc-faq">
+            <div class="dfaq-item"
+              *ngFor="let f of faqs; let i = index"
+              [class.open]="f.open"
+              (click)="toggleFaq(i)">
+              <div class="dfaq-q">
+                <span>{{ f.q }}</span>
+                <div class="dfaq-chevron" [class.rotated]="f.open">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="dfaq-a" [class.open]="f.open">
+                <p>{{ f.a }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>

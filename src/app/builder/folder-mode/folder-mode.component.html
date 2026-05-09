@@ -1,0 +1,277 @@
+<div class="builder-shell">
+
+  <!-- Sidebar (same as URL mode) -->
+  <aside class="builder-sidebar">
+    <div class="bs-top">
+      <a routerLink="/" class="bs-logo">
+        <img src="assets/images/logo-icon.png" alt="Densho" class="bs-logo-img" />
+        <div class="bs-logo-text">
+          <span class="bs-logo-name">Densho</span>
+          <span class="bs-logo-tag">Builder</span>
+        </div>
+      </a>
+      <nav class="bs-nav">
+        <div class="bs-nav-label">Build Modes</div>
+        <a routerLink="/builder" class="bs-nav-item" [routerLinkActiveOptions]="{exact:true}" routerLinkActive="active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
+          All Modes
+        </a>
+        <a routerLink="/builder/url" class="bs-nav-item" routerLinkActive="active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          URL Mode
+        </a>
+        <a routerLink="/builder/folder" class="bs-nav-item active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          Folder Mode
+        </a>
+      </nav>
+    </div>
+    <div class="bs-bottom">
+      <div class="bs-nav-label">Links</div>
+      <a routerLink="/docs" class="bs-nav-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        Documentation
+      </a>
+      <a routerLink="/" class="bs-nav-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+        Back to Website
+      </a>
+      <div class="bs-version">v1.0.0 beta</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="builder-main">
+
+    <div class="bm-header">
+      <div class="bm-breadcrumb">
+        <a routerLink="/builder" class="bm-bc-link">Builder</a>
+        <span class="bm-bc-sep">/</span>
+        <span class="bm-bc-current">Folder Mode</span>
+      </div>
+      <div class="bm-header-row">
+        <div>
+          <h1 class="bm-title">
+            <span class="bm-title-icon">📂</span>
+            Folder Mode
+          </h1>
+          <p class="bm-subtitle">
+            Bundle your local project into a fully offline Windows executable.
+          </p>
+        </div>
+        <div class="bm-mode-badge success">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Fully offline
+        </div>
+      </div>
+    </div>
+
+    <div class="bm-split" [class.building]="buildState !== 'idle'">
+
+      <div class="bm-form-panel" [class.hidden]="buildState === 'success'">
+
+        <!-- App Name -->
+        <div class="form-group">
+          <label class="form-label">Application Name <span class="form-required">*</span></label>
+          <input type="text" class="form-input" [(ngModel)]="form.appName" placeholder="e.g. My Portfolio App"
+            [class.has-value]="form.appName" />
+          <div class="form-hint">Name shown on title bar, taskbar and installer.</div>
+        </div>
+
+        <!-- Folder select -->
+        <div class="form-group">
+          <label class="form-label">Project Folder <span class="form-required">*</span></label>
+          <div class="folder-drop" [class.selected]="folderSelected">
+            <div class="fd-inner" *ngIf="!folderSelected">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+              </svg>
+              <span class="fd-title">Click to select your project folder</span>
+              <span class="fd-hint">Must contain index.html at root level</span>
+            </div>
+            <div class="fd-selected" *ngIf="folderSelected">
+              <div class="fds-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div class="fds-info">
+                <div class="fds-name">{{ form.folderPath }}</div>
+                <div class="fds-tag">✓ Folder selected</div>
+              </div>
+              <button class="fds-clear" (click)="resetBuild()">Change</button>
+            </div>
+            <input type="file" class="folder-file-input" webkitdirectory multiple (change)="onFolderSelect($event)" />
+          </div>
+          <div class="form-hint">Select your built project dist/ folder.</div>
+        </div>
+
+        <!-- Icon -->
+        <div class="form-group">
+          <label class="form-label">App Icon <span class="form-optional">optional</span></label>
+          <div class="icon-upload" [class.has-icon]="iconPreview">
+            <div class="icon-preview" *ngIf="iconPreview">
+              <img [src]="iconPreview" alt="Icon preview" />
+              <button class="icon-clear" (click)="clearIcon()">✕</button>
+            </div>
+            <div class="icon-empty" *ngIf="!iconPreview">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>Click to upload icon</span>
+              <span class="icon-hint">PNG · 256×256px recommended</span>
+            </div>
+            <input type="file" accept=".png,.ico" class="icon-file-input" (change)="onIconSelect($event)" />
+          </div>
+        </div>
+
+        <!-- Output path -->
+        <div class="form-group">
+          <label class="form-label">
+            Output Path
+            <span class="form-required">*</span>
+          </label>
+          <div class="form-input-browse">
+            <input type="text" class="form-input" [(ngModel)]="form.outputPath"
+              placeholder="C:\Users\You\Desktop\Output" [class.has-value]="form.outputPath" readonly />
+            <button class="browse-btn" (click)="browseOutputFolder()">
+              Browse
+            </button>
+          </div>
+          <div class="form-hint">
+            The folder where your .exe will be saved after the build.
+          </div>
+        </div>
+
+        <!-- Window size -->
+        <div class="form-group">
+          <label class="form-label">Window Size <span class="form-optional">optional</span></label>
+          <div class="form-row">
+            <div class="form-col">
+              <label class="form-sublabel">Width (px)</label>
+              <input type="number" class="form-input" [(ngModel)]="form.windowWidth" min="400" max="3840" />
+            </div>
+            <div class="form-col-sep">×</div>
+            <div class="form-col">
+              <label class="form-sublabel">Height (px)</label>
+              <input type="number" class="form-input" [(ngModel)]="form.windowHeight" min="300" max="2160" />
+            </div>
+          </div>
+          <div class="form-hint">Default launch size of the app window.</div>
+        </div>
+
+        <!-- Build -->
+        <div class="form-actions">
+          <button class="build-btn" [disabled]="!isFormValid || buildState === 'building'" (click)="startBuild()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Build Desktop App
+          </button>
+          <div class="build-btn-note">
+            Fully offline build — no data leaves your machine
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Console -->
+      <div class="bm-console-panel" *ngIf="buildState !== 'idle'">
+        <div class="build-console" *ngIf="buildState === 'building'">
+          <div class="build-console-header">
+            <div class="bch-dots">
+              <span class="bch-dot red"></span>
+              <span class="bch-dot yellow"></span>
+              <span class="bch-dot green"></span>
+            </div>
+            <span class="bch-title">Build Console</span>
+            <span class="bch-status building">
+              <span class="bch-spinner"></span>
+              Building...
+            </span>
+          </div>
+          <div class="build-console-body">
+            <div class="bcl-line" *ngFor="let log of buildLogs" [class.success-line]="log.includes('✓')">
+              <span class="bcl-prompt">$</span>
+              <span class="bcl-text">{{ log }}</span>
+            </div>
+            <div class="bcl-cursor" *ngIf="buildState === 'building'">▋</div>
+          </div>
+        </div>
+
+        <div class="build-success" *ngIf="buildState === 'success'">
+          <div class="bsu-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3 class="bsu-title">Build Complete!</h3>
+          <p class="bsu-desc">
+            <strong>{{ form.appName }}.exe</strong> has been built
+            from your local folder and saved to your output path.
+          </p>
+          <div class="bsu-path">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            {{ form.outputPath }}\{{ form.appName }}.exe
+          </div>
+          <div class="bsu-actions">
+            <button class="bsu-btn-primary">Open Output Folder</button>
+            <button class="bsu-btn-ghost" (click)="resetBuild()">Build Another App</button>
+          </div>
+          <div class="build-console bsu-log">
+            <div class="build-console-header">
+              <div class="bch-dots">
+                <span class="bch-dot red"></span>
+                <span class="bch-dot yellow"></span>
+                <span class="bch-dot green"></span>
+              </div>
+              <span class="bch-title">Build Log</span>
+              <span class="bch-status success">✓ Done</span>
+            </div>
+            <div class="build-console-body">
+              <div class="bcl-line" *ngFor="let log of buildLogs" [class.success-line]="log.includes('✓')">
+                <span class="bcl-prompt">$</span>
+                <span class="bcl-text">{{ log }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>

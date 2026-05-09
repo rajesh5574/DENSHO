@@ -1,0 +1,247 @@
+<!-- ── DOWNLOAD HERO ── -->
+<section class="dl-hero">
+
+  <!-- Animated background -->
+  <div class="dl-hero-bg">
+    <div class="dl-orb dl-orb-1"></div>
+    <div class="dl-orb dl-orb-2"></div>
+    <div class="dl-orb dl-orb-3"></div>
+    <div class="dl-grid"></div>
+    <div class="dl-rings">
+      <div class="dl-ring dl-ring-1"></div>
+      <div class="dl-ring dl-ring-2"></div>
+      <div class="dl-ring dl-ring-3"></div>
+    </div>
+  </div>
+
+  <div class="container-xl position-relative">
+    <div class="dl-hero-inner">
+
+      <!-- Left content -->
+      <div class="dl-hero-left">
+
+        <span class="badge-densho reveal">
+          <span class="dl-badge-dot"></span>
+          Version 1.0.0 beta — Free
+        </span>
+
+        <h1 class="dl-hero-h1 reveal delay-1">
+          Download<br>
+          <span class="dl-grad">Densho.</span>
+        </h1>
+
+        <p class="dl-hero-sub reveal delay-2">
+          One installer. One machine. Build unlimited
+          desktop apps — offline, under your brand,
+          on your terms.
+        </p>
+
+        <!-- Main download button -->
+        <div class="dl-btn-wrap reveal delay-3">
+          <button
+            class="dl-main-btn"
+            [class.loading]="downloading"
+            [class.done]="downloaded"
+            (click)="startDownload()">
+
+            <!-- Idle state -->
+            <span class="dl-btn-idle" *ngIf="!downloading && !downloaded">
+              <span class="dl-btn-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+              </span>
+              Download for Windows
+              <span class="dl-btn-size">~120 MB</span>
+            </span>
+
+            <!-- Loading state -->
+            <span class="dl-btn-loading" *ngIf="downloading">
+              <span class="dl-spinner"></span>
+              Preparing download...
+            </span>
+
+            <!-- Done state -->
+            <span class="dl-btn-done" *ngIf="downloaded">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Download started!
+            </span>
+
+          </button>
+
+          <div class="dl-sub-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Free forever · No account · Windows 10 / 11
+          </div>
+        </div>
+
+        <!-- Trust chips -->
+        <div class="dl-chips reveal delay-4">
+          <div class="dl-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            No cloud
+          </div>
+          <div class="dl-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            No account
+          </div>
+          <div class="dl-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Unlimited builds
+          </div>
+          <div class="dl-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Offline capable
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: logo display -->
+      <div class="dl-hero-right reveal delay-2">
+        <div class="dl-logo-showcase">
+          <div class="dl-logo-ring dl-logo-ring-1"></div>
+          <div class="dl-logo-ring dl-logo-ring-2"></div>
+          <div class="dl-logo-ring dl-logo-ring-3"></div>
+          <img src="assets/images/logo-icon.png"
+            alt="Densho"
+            class="dl-logo-img" />
+          <div class="dl-logo-glow"></div>
+        </div>
+        <div class="dl-platform-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+          Windows 10 / 11 · 64-bit
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ── INSTALL STEPS ── -->
+<section class="section dl-steps-section">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">After downloading</span>
+      <h2 class="section-h2">Up and running<br>in four steps.</h2>
+    </div>
+
+    <div class="dl-steps-grid">
+      <div class="dl-step-card reveal"
+        *ngFor="let s of steps; let i = index"
+        [style.transition-delay]="(i * 0.1) + 's'">
+        <div class="dlsc-num">{{ s.num }}</div>
+        <h3 class="dlsc-title">{{ s.title }}</h3>
+        <p class="dlsc-desc">{{ s.desc }}</p>
+      </div>
+    </div>
+
+    <div class="dl-smartscreen-note reveal">
+      <div class="dssn-icon">🛡️</div>
+      <div class="dssn-body">
+        <strong>Windows SmartScreen warning?</strong>
+        <p>
+          Because Densho is currently unsigned, Windows may show a SmartScreen
+          prompt the first time you run the installer. This is expected for all
+          unsigned software. Click <em>"More info"</em> then <em>"Run anyway"</em>
+          to proceed. Code signing is on our roadmap.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SYSTEM SPECS ── -->
+<section class="section section-alt dl-specs-section">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">System requirements</span>
+      <h2 class="section-h2">What you need.</h2>
+    </div>
+
+    <div class="dl-specs-wrap reveal">
+      <div class="dl-spec-row"
+        *ngFor="let s of specs; let i = index"
+        [style.animation-delay]="(i * 0.05) + 's'">
+        <div class="dsr-label">{{ s.label }}</div>
+        <div class="dsr-value">{{ s.value }}</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="dl-final-cta">
+  <div class="dl-fcta-bg">
+    <div class="df-orb df-orb-1"></div>
+    <div class="df-orb df-orb-2"></div>
+  </div>
+  <div class="container-xl position-relative">
+    <div class="dl-fcta-inner reveal">
+      <img src="assets/logo-name.png" alt="Densho" class="dl-fcta-logo" />
+      <h2 class="dl-fcta-h2">
+        Your first desktop app<br>is minutes away.
+      </h2>
+      <p class="dl-fcta-sub">
+        Download once. Build forever.
+        No internet. No cloud. No limits.
+      </p>
+      <button class="dl-main-btn dl-fcta-btn"
+        [class.loading]="downloading"
+        [class.done]="downloaded"
+        (click)="startDownload()">
+        <span *ngIf="!downloading && !downloaded">
+          Download Densho for Windows — Free
+        </span>
+        <span *ngIf="downloading" class="dl-btn-loading">
+          <span class="dl-spinner"></span>
+          Preparing...
+        </span>
+        <span *ngIf="downloaded">
+          ✓ Download started!
+        </span>
+      </button>
+      <p class="dl-fcta-note">
+        Windows 10 / 11 · ~120MB · Built on Electron · Free forever
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,92 @@
+<footer class="densho-footer">
+
+  <!-- Animated glow line -->
+  <div class="footer-glow-line"></div>
+
+  <!-- Background canvas animation -->
+  <div class="footer-bg">
+    <div class="footer-orb footer-orb-1"></div>
+    <div class="footer-orb footer-orb-2"></div>
+    <div class="footer-grid-lines"></div>
+  </div>
+
+  <div class="container-xl position-relative">
+
+    <!-- Top section -->
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a routerLink="/" class="footer-logo-wrap">
+          <img src="assets/images/logo-name.png"
+            alt="Densho"
+            class="footer-logo-img" />
+        </a>
+        <p class="footer-tagline">
+          Densho converts your web project into a native Windows
+          executable — running entirely on your machine, under your
+          brand, on your terms.
+        </p>
+        <div class="footer-chips">
+          <span class="footer-chip">Free Forever</span>
+          <span class="footer-chip">No Cloud</span>
+          <span class="footer-chip">Windows Native</span>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-links-grid">
+
+        <div class="footer-col">
+          <div class="footer-col-title">Product</div>
+          <ul>
+            <li><a routerLink="/features">Features</a></li>
+            <li><a routerLink="/how-it-works">How it works</a></li>
+            <li><a routerLink="/download">Download</a></li>
+            <li><a routerLink="/docs">Documentation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Build Modes</div>
+          <ul>
+            <li><a routerLink="/builder/url">URL to Desktop</a></li>
+            <li><a routerLink="/builder/folder">Folder to Desktop</a></li>
+            <li><a routerLink="/how-it-works">Build Process</a></li>
+            <li><a routerLink="/docs">Limitations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <ul>
+            <li><a routerLink="/docs">Getting Started</a></li>
+            <li><a routerLink="/docs">FAQ</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Report a Bug</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-divider"></div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        © {{ currentYear }} Densho. Built for developers who ship.
+      </div>
+      <div class="footer-bottom-right">
+        <a href="#">Privacy Policy</a>
+        <span class="footer-dot"></span>
+        <a href="#">Terms of Use</a>
+        <span class="footer-dot"></span>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+
+  </div>
+
+</footer>

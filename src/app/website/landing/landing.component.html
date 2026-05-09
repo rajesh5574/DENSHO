@@ -1,0 +1,219 @@
+<!-- ══ HERO ══ -->
+<section class="hero">
+
+  <!-- Canvas background -->
+  <canvas id="hero-canvas" class="hero-canvas"></canvas>
+
+  <!-- Gradient orbs -->
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="container-xl position-relative">
+    <div class="hero-inner">
+
+      <!-- Badge -->
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Offline · Local · Yours
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-h1 reveal delay-1">
+        Your web project.<br>
+        <span class="hero-grad">Now a desktop app.</span>
+      </h1>
+
+      <!-- Sub -->
+      <p class="hero-sub reveal delay-2">
+        Densho takes your web application and packages it into a native
+        Windows executable — running entirely on your machine, under your
+        brand, on your terms.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-cta reveal delay-3">
+        <a routerLink="/download" class="btn-densho-primary hero-btn-p">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download Densho — Free
+        </a>
+        <a routerLink="/how-it-works" class="btn-densho-ghost hero-btn-g">
+          See how it works
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Trust strip -->
+      <div class="hero-trust reveal delay-4">
+        <span class="trust-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          No account required
+        </span>
+        <span class="trust-sep"></span>
+        <span class="trust-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          No cloud dependency
+        </span>
+        <span class="trust-sep"></span>
+        <span class="trust-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Windows 10 / 11
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scroll-cue">
+    <div class="scroll-cue-line"></div>
+  </div>
+
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section section-alt" id="features">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">Why developers choose Densho</span>
+      <h2 class="section-h2">No cloud. No code.<br>No compromise.</h2>
+      <p class="section-sub">
+        Everything you need to ship a desktop app — nothing you don't.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat-card reveal" *ngFor="let f of features; let i = index"
+        [style.animation-delay]="(i * 0.08) + 's'">
+        <i  class="feat-icon" [class]="f.icon"></i>
+        <h3 class="feat-title">{{ f.title }}</h3>
+        <p class="feat-desc">{{ f.desc }}</p>
+        <div class="feat-line"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section" id="how-it-works">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">Simple by design. Powerful by default.</span>
+      <h2 class="section-h2">From source to desktop<br>in three steps.</h2>
+      <p class="section-sub">
+        No terminal knowledge required. No config files. No guesswork.
+      </p>
+    </div>
+
+    <div class="steps-wrap">
+      <div class="steps-line"></div>
+      <div class="steps-grid">
+        <div class="step-card reveal" *ngFor="let s of steps; let i = index" [style.animation-delay]="(i * 0.12) + 's'">
+          <div class="step-num-wrap">
+            <div class="step-num">{{ s.number }}</div>
+          </div>
+          <div class="step-body">
+            <h3 class="step-title">{{ s.title }}</h3>
+            <p class="step-desc">{{ s.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="section section-alt" id="faq">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">Got questions</span>
+      <h2 class="section-h2">Straight answers.</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item reveal" *ngFor="let faq of faqs; let i = index" [class.open]="faq.open"
+        (click)="toggleFaq(i)">
+        <div class="faq-q">
+          <span>{{ faq.question }}</span>
+          <div class="faq-chevron" [class.rotated]="faq.open">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+        <div class="faq-a" [class.open]="faq.open">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ DOWNLOAD CTA ══ -->
+<section class="cta-section" id="download">
+  <div class="cta-bg">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+    <canvas id="cta-canvas" class="cta-canvas"></canvas>
+  </div>
+  <div class="container-xl position-relative">
+    <div class="cta-inner reveal">
+      <span class="badge-densho cta-badge">Free Download</span>
+      <h2 class="cta-h2">
+        The fastest way to ship<br>a Windows desktop app.
+      </h2>
+      <p class="cta-sub">
+        One download. One install. Unlimited builds —<br>
+        all local, all offline, all yours.
+      </p>
+      <div class="cta-badges">
+        <span>Free Forever</span>
+        <span>No Account</span>
+        <span>No Cloud</span>
+        <span>Windows Native</span>
+      </div>
+      <div class="cta-btns">
+        <a routerLink="/download" class="btn-densho-primary cta-btn-p">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download Densho for Windows
+        </a>
+        <a routerLink="/docs" class="btn-densho-ghost cta-btn-g">
+          Read the Documentation
+        </a>
+      </div>
+      <p class="cta-note">
+        Compatible with Windows 10 and 11 · Approximately 120MB · Built on Electron
+      </p>
+    </div>
+  </div>
+</section>

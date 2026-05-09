@@ -1,0 +1,171 @@
+<div class="builder-shell">
+
+  <!-- Sidebar -->
+  <aside class="builder-sidebar">
+    <div class="bs-top">
+      <a routerLink="/" class="bs-logo">
+        <img src="assets/images/logo-icon.png" alt="Densho" class="bs-logo-img" />
+        <div class="bs-logo-text">
+          <span class="bs-logo-name">Densho</span>
+          <span class="bs-logo-tag">Builder</span>
+        </div>
+      </a>
+
+      <nav class="bs-nav">
+        <div class="bs-nav-label">Build Modes</div>
+        <a routerLink="/builder" class="bs-nav-item active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+          </svg>
+          All Modes
+        </a>
+        <a routerLink="/builder/url" class="bs-nav-item" routerLinkActive="active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          URL Mode
+        </a>
+        <a routerLink="/builder/folder" class="bs-nav-item" routerLinkActive="active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+          </svg>
+          Folder Mode
+        </a>
+      </nav>
+    </div>
+
+    <div class="bs-bottom">
+      <div class="bs-nav-label">Links</div>
+      <a routerLink="/docs" class="bs-nav-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+        Documentation
+      </a>
+
+      <!-- Website button — opens in browser -->
+      <a class="bs-nav-item bs-website-btn" (click)="openWebsite()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10" />
+        </svg>
+        Visit Website
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto; opacity:0.4">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </a>
+
+      <div class="bs-version">v1.0.0 beta</div>
+    </div>
+  </aside>
+
+  <!-- Main area -->
+  <main class="builder-main">
+
+    <!-- Header -->
+    <div class="bm-header">
+      <div class="bm-header-left">
+        <h1 class="bm-title">Choose a build mode</h1>
+        <p class="bm-subtitle">
+          Select how you want to create your Windows desktop app.
+        </p>
+      </div>
+      <div class="bm-header-right">
+        <div class="bm-status">
+          <span class="bm-status-dot"></span>
+          Ready to build
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode cards -->
+    <div class="bm-modes">
+      <div class="bm-mode-card reveal" *ngFor="let m of modes" [class.url-card]="m.id === 'url'"
+        [class.folder-card]="m.id === 'folder'">
+
+        <div class="bmc-top">
+          <div class="bmc-icon-wrap">
+            <span class="bmc-icon">{{ m.icon }}</span>
+          </div>
+          <span class="bmc-tag" [class.warning]="m.tagType === 'warning'" [class.success]="m.tagType === 'success'">
+            {{ m.tag }}
+          </span>
+        </div>
+
+        <div class="bmc-body">
+          <div class="bmc-subtitle">{{ m.subtitle }}</div>
+          <h2 class="bmc-title">{{ m.title }}</h2>
+          <p class="bmc-desc">{{ m.desc }}</p>
+
+          <ul class="bmc-points">
+            <li *ngFor="let p of m.points">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              {{ p }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="bmc-footer">
+          <a [routerLink]="m.route" class="bmc-cta">
+            {{ m.cta }}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Info bar -->
+    <div class="bm-info-bar reveal">
+      <div class="bib-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        Output size is typically 80–150MB per app
+      </div>
+      <div class="bib-sep"></div>
+      <div class="bib-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+        Windows 10 / 11 · 64-bit output only
+      </div>
+      <div class="bib-sep"></div>
+      <div class="bib-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        Build runs 100% locally on your machine
+      </div>
+    </div>
+
+  </main>
+</div>

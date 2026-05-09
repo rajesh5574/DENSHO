@@ -1,0 +1,163 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* ── FONT ── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&display=swap');
+
+/* ── COLOR SYSTEM ── */
+:root {
+  --pearl:          #F8FFFE;
+  --pearl-mid:      #F0FDFB;
+  --teal-deep:      #134E4A;
+  --teal-core:      #0D9488;
+  --teal-mid:       #0F766E;
+  --teal-bright:    #2DD4BF;
+  --teal-soft:      #CCFBF1;
+  --text-dark:      #0D2B28;
+  --text-mid:       #1A4A45;
+  --text-muted:     #4D9B94;
+  --border:         rgba(13, 148, 136, 0.12);
+  --border-soft:    rgba(13, 148, 136, 0.06);
+  --shadow-sm:      0 2px 12px rgba(13, 148, 136, 0.06);
+  --shadow-md:      0 8px 32px rgba(13, 148, 136, 0.10);
+  --shadow-lg:      0 16px 56px rgba(13, 148, 136, 0.13);
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--pearl);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: var(--teal-deep);
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── GLOBAL BUTTONS ── */
+.btn-densho-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--teal-core);
+  color: #fff;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-densho-primary:hover {
+  background: var(--teal-deep);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  color: #fff;
+}
+
+.btn-densho-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--teal-mid);
+  border: 1.5px solid var(--border);
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-densho-ghost:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal-core);
+  color: var(--teal-deep);
+}
+
+/* ── GLOBAL BADGE ── */
+.badge-densho {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--teal-soft);
+  color: var(--teal-mid);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── SECTION ── */
+.section { padding: 96px 0; }
+.section-alt { background: var(--pearl-mid); }
+.section-dark {
+  background: var(--teal-deep);
+  padding: 96px 0;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  color: var(--teal-deep);
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.section-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 460px;
+  text-align: center;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--pearl); }
+::-webkit-scrollbar-thumb {
+  background: var(--teal-soft);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--teal-core); }

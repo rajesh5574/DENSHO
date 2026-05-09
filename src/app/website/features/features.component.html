@@ -1,0 +1,205 @@
+<!-- ── PAGE HERO ── -->
+<section class="feat-hero">
+  <div class="feat-hero-bg">
+    <div class="cream-orb cream-orb-1"></div>
+    <div class="cream-orb cream-orb-2"></div>
+    <div class="cream-texture"></div>
+  </div>
+
+  <div class="container-xl position-relative">
+    <div class="feat-hero-inner">
+
+      <div class="feat-hero-left reveal">
+        <span class="badge-densho">Why Densho</span>
+        <h1 class="feat-hero-h1">
+          No cloud.<br>No code.<br>
+          <span class="feat-hero-grad">No compromise.</span>
+        </h1>
+        <p class="feat-hero-sub">
+          Everything Densho does — and why it does it differently
+          from every other desktop app builder out there.
+        </p>
+        <div class="feat-hero-cta">
+          <a routerLink="/download" class="btn-densho-primary">
+            Download Free
+          </a>
+          <a routerLink="/docs" class="btn-densho-ghost">
+            Read the docs →
+          </a>
+        </div>
+      </div>
+
+      <div class="feat-hero-right reveal delay-1">
+        <div class="feat-stats-card">
+          <div class="fsc-header">
+            <img src="assets/images/logo-icon.png" alt="Densho" class="fsc-logo" />
+            <span class="fsc-title">Densho at a glance</span>
+          </div>
+          <div class="fsc-grid">
+            <div class="fsc-item">
+              <span class="fsc-val">100%</span>
+              <span class="fsc-label">Local execution</span>
+            </div>
+            <div class="fsc-item">
+              <span class="fsc-val">2</span>
+              <span class="fsc-label">Build modes</span>
+            </div>
+            <div class="fsc-item">
+              <span class="fsc-val">0</span>
+              <span class="fsc-label">Cloud dependency</span>
+            </div>
+            <div class="fsc-item">
+              <span class="fsc-val">∞</span>
+              <span class="fsc-label">Builds allowed</span>
+            </div>
+          </div>
+          <div class="fsc-footer">
+            <span class="fsc-tag">Free Forever</span>
+            <span class="fsc-tag">No Account</span>
+            <span class="fsc-tag">Windows Native</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── INTERACTIVE FEATURES ── -->
+<section class="feat-interactive section">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">All features</span>
+      <h2 class="section-h2">Built different.<br>Works better.</h2>
+    </div>
+
+    <div class="feat-int-wrap">
+
+      <!-- Left: feature list -->
+      <div class="feat-int-list">
+        <div class="fil-item"
+          *ngFor="let f of features; let i = index"
+          [class.active]="activeFeature === i"
+          (click)="setActive(i)">
+          <div class="fil-num">{{ f.number }}</div>
+          <div class="fil-content">
+            <div class="fil-tag">{{ f.tag }}</div>
+            <div class="fil-title">{{ f.title }}</div>
+          </div>
+          <div class="fil-arrow">→</div>
+        </div>
+      </div>
+
+      <!-- Right: feature detail -->
+      <div class="feat-int-detail">
+        <div class="fid-card" *ngFor="let f of features; let i = index"
+          [class.active]="activeFeature === i">
+          <div class="fid-top">
+            <span class="fid-tag">{{ f.tag }}</span>
+            <span class="fid-stat">
+              <strong>{{ f.stat }}</strong> {{ f.statLabel }}
+            </span>
+          </div>
+          <div class="fid-num">{{ f.number }}</div>
+          <h3 class="fid-title">{{ f.title }}</h3>
+          <p class="fid-desc">{{ f.desc }}</p>
+          <div class="fid-divider"></div>
+          <div class="fid-detail">
+            <span class="fid-detail-label">Under the hood</span>
+            <p class="fid-detail-text">{{ f.detail }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON ── -->
+<section class="feat-compare section">
+  <div class="container-xl">
+
+    <div class="section-header reveal">
+      <span class="badge-densho">Comparison</span>
+      <h2 class="section-h2">Densho vs the rest.</h2>
+      <p class="section-sub">
+        Most tools make you pay, sign up, or go online.
+        Densho does none of that.
+      </p>
+    </div>
+
+    <div class="compare-wrap reveal">
+      <div class="compare-head">
+        <div class="ch-label">Capability</div>
+        <div class="ch-col ch-densho">
+          <img src="assets/images/logo-icon.png" alt="Densho" class="ch-logo"/>
+          Densho
+        </div>
+        <div class="ch-col ch-others">Others</div>
+      </div>
+
+      <div class="compare-body">
+        <div class="compare-row"
+          *ngFor="let row of comparisons; let i = index"
+          [style.animation-delay]="(i * 0.05) + 's'">
+          <div class="cr-label">{{ row.label }}</div>
+          <div class="cr-col cr-densho">
+            <div class="cr-check" [class.yes]="row.densho" [class.no]="!row.densho">
+              <svg *ngIf="row.densho" width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg *ngIf="!row.densho" width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+          </div>
+          <div class="cr-col cr-others">
+            <div class="cr-check" [class.yes]="row.others" [class.no]="!row.others">
+              <svg *ngIf="row.others" width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg *ngIf="!row.others" width="14" height="14" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="feat-cta-section">
+  <div class="feat-cta-bg">
+    <div class="fcta-orb fcta-orb-1"></div>
+    <div class="fcta-orb fcta-orb-2"></div>
+  </div>
+  <div class="container-xl position-relative">
+    <div class="feat-cta-inner reveal">
+      <span class="badge-densho fcta-badge">Ready to build?</span>
+      <h2 class="fcta-h2">Start shipping desktop apps today.</h2>
+      <p class="fcta-sub">Free download. One install. Unlimited builds.</p>
+      <div class="fcta-btns">
+        <a routerLink="/download" class="btn-densho-primary fcta-btn-p">
+          Download Densho — Free
+        </a>
+        <a routerLink="/docs" class="btn-densho-ghost fcta-btn-g">
+          Read the Documentation →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
