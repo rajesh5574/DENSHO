@@ -1,0 +1,11 @@
+Densho - Desktop App Builder
+Version 1.0.0
+
+Copyright © 2024 Densho. All rights reserved.
+
+This software is provided free of charge.
+No account required. No cloud dependency.
+Runs entirely on your local machine.
+
+By installing Densho you agree to use it
+responsibly and at your own risk.

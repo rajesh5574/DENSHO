@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, inject, NgZone, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,7 @@ export class FolderModeComponent implements OnDestroy {
 
   private electron: ElectronService = inject(ElectronService);
 
-  constructor() { }
+  constructor(private zone: NgZone) { }
 
   form = {
     appName: '',
@@ -43,7 +43,8 @@ export class FolderModeComponent implements OnDestroy {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
       const file = input.files[0];
-      this.form.iconPath = file.name;
+      // Store full path for Electron — use webkitRelativePath or path property
+      this.form.iconPath = (file as any).path || file.name;
       const reader = new FileReader();
       reader.onload = (e) => {
         this.iconPreview = e.target?.result as string;
@@ -72,7 +73,11 @@ export class FolderModeComponent implements OnDestroy {
 
   async browseIcon() {
     const path = await this.electron.selectIcon();
-    if (path) this.form.iconPath = path;
+    if (path) {
+      this.form.iconPath = path;
+      // Show preview using file:// protocol
+      this.iconPreview = `file:///${path.replace(/\\/g, '/')}`;
+    }
   }
 
   addLog(msg: string) {
@@ -89,19 +94,30 @@ export class FolderModeComponent implements OnDestroy {
     this.buildLogs = [];
 
     if (this.electron.isElectron) {
-      this.electron.onBuildLog((msg) => {
-        this.addLog(msg);
-        if (msg.includes('Build complete')) {
-          this.buildState = 'success';
-          this.electron.offBuildLog();
-        }
-        if (msg.includes('Build failed')) {
-          this.buildState = 'error';
-          this.electron.offBuildLog();
-        }
+
+      // Step 1 — Setup listener FIRST
+      window.densho.onBuildLog((msg: string) => {
+        this.zone.run(() => {  // ← forces Angular to detect changes
+          this.buildLogs = [...this.buildLogs, msg];
+          setTimeout(() => {
+            const el = document.querySelector('.build-console-body');
+            if (el) el.scrollTop = el.scrollHeight;
+          }, 30);
+          if (msg.includes('Build complete')) {
+            this.buildState = 'success';
+            window.densho.offBuildLog();
+          }
+          if (msg.includes('Build failed')) {
+            this.buildState = 'error';
+            window.densho.offBuildLog();
+          }
+        });
       });
 
-      await this.electron.startBuild({
+      // Step 2 — Then trigger build after short delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      window.densho.startBuild({
         mode: 'folder',
         appName: this.form.appName,
         folderPath: this.form.folderPath,
@@ -112,47 +128,41 @@ export class FolderModeComponent implements OnDestroy {
       });
 
     } else {
-      // Simulate
       const logs = [
         '> Initializing Densho build engine...',
-        '> Creating temporary Electron project...',
-        `> Configuring app: "${this.form.appName}"`,
-        `> Source folder: ${this.form.folderPath}`,
-        '> Verifying index.html exists...',
-        '> ✓ index.html found — proceeding',
-        `> Window size: ${this.form.windowWidth}x${this.form.windowHeight}`,
-        this.form.iconPath ? `> Icon: ${this.form.iconPath}` : '> Using default icon...',
-        '> Copying project files into Electron bundle...',
-        '> Installing Electron dependencies...',
+        `> App name: "${this.form.appName}"`,
+        `> Mode: Folder → ${this.form.folderPath}`,
+        '> Copying project files...',
+        '> ✓ Project files copied',
+        '> Installing dependencies...',
         '> Running electron-builder...',
         '> Packaging for Windows x64...',
-        '> Generating NSIS installer...',
-        `> Output path: ${this.form.outputPath}`,
         `> ✓ Build complete — ${this.form.appName}.exe is ready!`,
       ];
-
       let i = 0;
       const interval = setInterval(() => {
         if (i < logs.length) {
-          this.addLog(logs[i]);
-          i++;
+          this.buildLogs = [...this.buildLogs, logs[i++]];
+          const el = document.querySelector('.build-console-body');
+          if (el) el.scrollTop = el.scrollHeight;
         } else {
           clearInterval(interval);
           this.buildState = 'success';
         }
-      }, 550);
+      }, 600);
     }
   }
 
   openOutputFolder() {
-    this.electron.openFolder(this.form.outputPath);
+    if (this.form.outputPath) {
+      this.electron.openFolder(this.form.outputPath);
+    }
   }
 
   resetBuild() {
     this.buildState = 'idle';
     this.buildLogs = [];
     this.folderSelected = false;
-    this.form.folderPath = '';
     this.electron.offBuildLog();
   }
 

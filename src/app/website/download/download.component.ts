@@ -52,7 +52,7 @@ export class DownloadComponent implements AfterViewInit {
     this.downloading = true;
     setTimeout(() => {
       const link = document.createElement('a');
-      link.href = 'assets/downloads/DenshoSetup-1.0.exe';
+      link.href = 'assets/downloads/DenshoSetup.exe';
       link.download = 'DenshoSetup.exe';
       document.body.appendChild(link);
       link.click();

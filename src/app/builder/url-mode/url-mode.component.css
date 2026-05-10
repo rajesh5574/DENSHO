@@ -766,3 +766,106 @@
   background: rgba(13, 148, 136, 0.25);
   color: #fff;
 }
+
+.form-input-browse {
+  display: flex;
+  gap: 8px;
+}
+
+.form-input-browse .form-input {
+  flex: 1;
+  cursor: default;
+}
+
+.browse-btn {
+  background: rgba(13, 148, 136, 0.15);
+  color: var(--teal-bright);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  padding: 0 18px;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.browse-btn:hover {
+  background: rgba(13, 148, 136, 0.28);
+  color: #fff;
+}
+
+.icon-preview-wrap {
+  position: relative;
+  display: inline-flex;
+  margin-top: 8px;
+}
+
+.icon-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+}
+
+.icon-clear {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.8);
+  color: #fff;
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bm-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.bm-split.building {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bm-split.done {
+  grid-template-columns: 1fr;
+}
+
+.build-console {
+  background: #070E14;
+  border: 1px solid rgba(45, 212, 191, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+.build-console-body {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bm-console-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 500px;
+}
