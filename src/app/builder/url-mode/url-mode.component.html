@@ -96,7 +96,7 @@
     </div>
 
     <!-- Form + Console split -->
-     <div class="bm-split" [class.building]="buildState === 'building'"
+    <div class="bm-split" [class.building]="buildState === 'building'"
       [class.done]="buildState === 'success' || buildState === 'error'">
 
       <!-- Form panel -->
@@ -178,6 +178,42 @@
           </div>
         </div>
 
+        <!-- Platform Selector -->
+        <div class="form-group">
+          <label class="form-label">Target Platform <span class="form-required">*</span></label>
+          <div class="platform-grid">
+            <div class="platform-card" *ngFor="let p of platforms" [class.active]="form.platform === p.id"
+              (click)="setPlatform(p.id)">
+              <div class="pc-icon">{{ p.icon }}</div>
+              <div class="pc-body">
+                <div class="pc-label">{{ p.label }}</div>
+                <div class="pc-desc">{{ p.desc }}</div>
+              </div>
+              <div class="pc-tag">{{ p.tag }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linux format selector — show only when linux or both selected -->
+        <div class="form-group" *ngIf="form.platform === 'linux' || form.platform === 'both'">
+          <label class="form-label">Linux Formats</label>
+          <div class="linux-formats">
+            <div class="lf-item" *ngFor="let f of linuxFormats" [class.active]="form.linuxTargets.includes(f.id)"
+              (click)="toggleLinuxTarget(f.id)">
+              <div class="lf-check">
+                <svg *ngIf="form.linuxTargets.includes(f.id)" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <div class="lf-body">
+                <div class="lf-label">{{ f.label }}</div>
+                <div class="lf-desc">{{ f.desc }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Window size -->
         <div class="form-group">
           <label class="form-label">Window Size <span class="form-optional">optional</span></label>
@@ -248,8 +284,11 @@
           </div>
           <h3 class="bsu-title">Build Complete!</h3>
           <p class="bsu-desc">
-            <strong>{{ form.appName }}.exe</strong> has been successfully
-            built and saved to your output folder.
+            <strong>{{ form.appName }}</strong> has been built successfully.
+            <span *ngIf="form.platform === 'windows'">Windows .exe saved to your output folder.</span>
+            <span *ngIf="form.platform === 'linux'">Linux packages ({{ form.linuxTargets.join(', ') }}) saved to your
+              output folder.</span>
+            <span *ngIf="form.platform === 'both'">Windows .exe and Linux packages saved to your output folder.</span>
           </p>
           <div class="bsu-path">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

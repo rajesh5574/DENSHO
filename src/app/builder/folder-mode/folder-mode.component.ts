@@ -24,7 +24,52 @@ export class FolderModeComponent implements OnDestroy {
     outputPath: '',
     windowWidth: 1280,
     windowHeight: 800,
+    platform: 'windows',
+    linuxTargets: ['AppImage', 'deb', 'rpm'],
   };
+
+  platforms = [
+    {
+      id: 'windows',
+      label: 'Windows',
+      icon: '🪟',
+      desc: 'Generates .exe installer',
+      tag: '.exe'
+    },
+    {
+      id: 'linux',
+      label: 'Linux',
+      icon: '🐧',
+      desc: 'Generates AppImage, .deb, .rpm',
+      tag: 'AppImage · deb · rpm'
+    },
+    {
+      id: 'both',
+      label: 'Both',
+      icon: '💻',
+      desc: 'Windows + Linux in one build',
+      tag: 'All platforms'
+    },
+  ];
+
+  linuxFormats = [
+    { id: 'AppImage', label: 'AppImage', desc: 'Universal — works on all distros' },
+    { id: 'deb', label: '.deb', desc: 'Ubuntu / Debian' },
+    { id: 'rpm', label: '.rpm', desc: 'Fedora / RedHat' },
+  ];
+
+  setPlatform(id: string) {
+    this.form.platform = id;
+  }
+
+  toggleLinuxTarget(target: string) {
+    const idx = this.form.linuxTargets.indexOf(target);
+    if (idx > -1) {
+      this.form.linuxTargets = this.form.linuxTargets.filter(t => t !== target);
+    } else {
+      this.form.linuxTargets = [...this.form.linuxTargets, target];
+    }
+  }
 
   buildState: 'idle' | 'building' | 'success' | 'error' = 'idle';
   buildLogs: string[] = [];
@@ -119,6 +164,8 @@ export class FolderModeComponent implements OnDestroy {
 
       window.densho.startBuild({
         mode: 'folder',
+        platform: this.form.platform as any,
+        linuxTargets: this.form.linuxTargets,
         appName: this.form.appName,
         folderPath: this.form.folderPath,
         iconPath: this.form.iconPath,
@@ -126,7 +173,7 @@ export class FolderModeComponent implements OnDestroy {
         windowWidth: this.form.windowWidth,
         windowHeight: this.form.windowHeight,
       });
-
+      
     } else {
       const logs = [
         '> Initializing Densho build engine...',

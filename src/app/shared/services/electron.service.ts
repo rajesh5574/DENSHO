@@ -18,6 +18,8 @@ declare global {
 
 export interface BuildConfig {
   mode: 'url' | 'folder';
+  platform: 'windows' | 'linux' | 'both';
+  linuxTargets: string[];
   appName: string;
   url?: string;
   folderPath?: string;

@@ -182,6 +182,8 @@ async function runBuild(config) {
     const {
         mode, appName, url, folderPath,
         iconPath, outputPath, windowWidth, windowHeight,
+        platform = 'windows',
+        linuxTargets = ['AppImage', 'deb', 'rpm'],
     } = config;
 
     const logFile = path.join(app.getPath('userData'), 'build-log.txt');
@@ -388,10 +390,8 @@ app.on('window-all-closed', () => {
             build: {
                 appId: `com.denshoapp.${safeName}`,
                 productName: appName,
-                directories: {
-                    output: outputPath,
-                },
-                files: [           // ← change HERE inside main.js runBuild function
+                directories: { output: outputPath },
+                files: [
                     'main.js',
                     '**/*',
                     '!node_modules/**',
@@ -400,6 +400,8 @@ app.on('window-all-closed', () => {
                     iconDest ? path.basename(iconDest) : null,
                 ].filter(Boolean),
                 asar: false,
+
+                // Windows config
                 win: {
                     target: 'nsis',
                     icon: iconDest || undefined,
@@ -409,6 +411,13 @@ app.on('window-all-closed', () => {
                     allowToChangeInstallationDirectory: true,
                     createDesktopShortcut: true,
                     createStartMenuShortcut: true,
+                },
+
+                // Linux config
+                linux: {
+                    target: linuxTargets.map(t => ({ target: t, arch: ['x64'] })),
+                    category: 'Utility',
+                    icon: iconDest || undefined,
                 },
             },
         };
@@ -428,13 +437,31 @@ app.on('window-all-closed', () => {
         sendLog('> Running electron-builder...');
         sendLog('> Packaging for Windows x64...');
 
-        await runCommand(
-            'npx', ['electron-builder', '--win', '--x64'],
-            buildDir, sendLog
-        );
+        // Build command based on platform
+        const buildArgs = ['electron-builder'];
+
+        if (platform === 'windows') {
+            buildArgs.push('--win', '--x64');
+            sendLog('> Building for Windows x64...');
+        } else if (platform === 'linux') {
+            buildArgs.push('--linux', '--x64');
+            sendLog(`> Building for Linux (${linuxTargets.join(', ')})...`);
+        } else if (platform === 'both') {
+            buildArgs.push('--win', '--linux', '--x64');
+            sendLog('> Building for Windows + Linux...');
+        }
+
+        await runCommand('npx', buildArgs, buildDir, sendLog);
 
         sendLog('> ✓ Build complete!');
-        sendLog(`> Your app is saved to: ${outputPath}`);
+
+        if (platform === 'windows' || platform === 'both') {
+            sendLog(`> Windows app saved to: ${outputPath}`);
+        }
+        if (platform === 'linux' || platform === 'both') {
+            sendLog(`> Linux packages saved to: ${outputPath}`);
+            sendLog(`> Formats: ${linuxTargets.join(', ')}`);
+        }
 
         // Cleanup
         try { fs.rmSync(buildDir, { recursive: true, force: true }); } catch { }

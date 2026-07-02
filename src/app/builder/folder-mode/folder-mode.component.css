@@ -221,3 +221,122 @@
   flex: 1;
   min-height: 500px;
 }
+
+/* ── PLATFORM SELECTOR ── */
+.platform-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.platform-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(45,212,191,0.1);
+  background: #111C26;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.platform-card:hover {
+  border-color: rgba(45,212,191,0.3);
+  background: #0D1720;
+}
+
+.platform-card.active {
+  border-color: var(--teal-core);
+  background: rgba(13,148,136,0.12);
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+}
+
+.pc-icon { font-size: 22px; flex-shrink: 0; }
+
+.pc-body { flex: 1; }
+
+.pc-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E8F5F3;
+  margin-bottom: 2px;
+}
+
+.pc-desc {
+  font-size: 11px;
+  color: rgba(204,251,241,0.4);
+}
+
+.pc-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(45,212,191,0.08);
+  color: var(--teal-bright);
+  border: 1px solid rgba(45,212,191,0.15);
+  white-space: nowrap;
+}
+
+.platform-card.active .pc-tag {
+  background: rgba(13,148,136,0.2);
+  color: #fff;
+}
+
+/* ── LINUX FORMATS ── */
+.linux-formats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lf-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(45,212,191,0.08);
+  background: #111C26;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lf-item:hover { background: #0D1720; }
+
+.lf-item.active {
+  border-color: rgba(45,212,191,0.25);
+  background: rgba(13,148,136,0.08);
+}
+
+.lf-check {
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(45,212,191,0.25);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  color: var(--teal-bright);
+}
+
+.lf-item.active .lf-check {
+  background: var(--teal-core);
+  border-color: var(--teal-core);
+  color: #fff;
+}
+
+.lf-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #E8F5F3;
+  margin-bottom: 2px;
+}
+
+.lf-desc {
+  font-size: 11px;
+  color: rgba(204,251,241,0.35);
+}
