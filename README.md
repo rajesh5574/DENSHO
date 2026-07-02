@@ -25,3 +25,10 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+
+Before deploying to Netlify
+If Netlify builds from GitHub: you're already set—src/assets/downloads/DenshoSetup.exe is in .gitignore, so Netlify won't pull the 91 MB binary. Just set:
+Build command: npm run build
+Publish directory: dist/densho/browser
+If you drag-and-drop dist/densho/browser into Netlify manually: delete src/assets/downloads/DenshoSetup.exe first (your original is still safe in dist-electron/ and on GitHub Releases) and rebuild so your upload is tiny and fast (~1–2 MB instead of ~92 MB). Let me know if you want me to remove that duplicate local copy for you.

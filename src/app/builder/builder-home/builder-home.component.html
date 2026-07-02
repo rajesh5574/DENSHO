@@ -4,7 +4,7 @@
   <aside class="builder-sidebar">
     <div class="bs-top">
       <a routerLink="/" class="bs-logo">
-        <img src="assets/images/logo-icon.png" alt="Densho" class="bs-logo-img" />
+        <img src="assets/images/logo-icon.webp" alt="Densho" class="bs-logo-img" />
         <div class="bs-logo-text">
           <span class="bs-logo-name">Densho</span>
           <span class="bs-logo-tag">Builder</span>
@@ -70,7 +70,7 @@
         </svg>
       </a>
 
-      <div class="bs-version">v1.0.0 beta</div>
+      <div class="bs-version">v1.0.0</div>
     </div>
   </aside>
 
@@ -86,9 +86,13 @@
         </p>
       </div>
       <div class="bm-header-right">
-        <div class="bm-status">
+        <div class="bm-status" *ngIf="nodeStatus?.installed !== false">
           <span class="bm-status-dot"></span>
-          Ready to build
+          {{ nodeStatus?.version ? ('Node ' + nodeStatus?.version + ' · Ready') : 'Ready to build' }}
+        </div>
+        <div class="bm-status bm-status-warn" *ngIf="nodeStatus?.installed === false">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          Node.js not detected
         </div>
       </div>
     </div>
@@ -100,7 +104,7 @@
 
         <div class="bmc-top">
           <div class="bmc-icon-wrap">
-            <span class="bmc-icon">{{ m.icon }}</span>
+            <i class="bmc-icon" [ngClass]="m.icon"></i>
           </div>
           <span class="bmc-tag" [class.warning]="m.tagType === 'warning'" [class.success]="m.tagType === 'success'">
             {{ m.tag }}

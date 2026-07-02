@@ -169,6 +169,12 @@
   animation: statusPulse 2.5s ease-in-out infinite;
 }
 
+.bm-status-warn {
+  background: rgba(251, 191, 36, 0.1) !important;
+  color: #FBD16E !important;
+  border-color: rgba(251, 191, 36, 0.25) !important;
+}
+
 @keyframes statusPulse {
 
   0%,
@@ -232,10 +238,11 @@
   height: 48px;
   border-radius: 14px;
   background: rgba(13, 148, 136, 0.12);
+  color: var(--teal-bright);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 20px;
   transition: background 0.25s, transform 0.25s;
 }
 

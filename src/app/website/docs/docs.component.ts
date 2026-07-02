@@ -14,39 +14,39 @@ export class DocsComponent implements AfterViewInit {
   activeSection = 'getting-started';
 
   sections = [
-    { id: 'getting-started', label: 'Getting Started', icon: '🚀' },
-    { id: 'url-mode',        label: 'URL Mode',        icon: '🌐' },
-    { id: 'folder-mode',     label: 'Folder Mode',     icon: '📂' },
-    { id: 'configuration',   label: 'Configuration',   icon: '⚙️' },
-    { id: 'pros-cons',       label: 'Pros & Cons',     icon: '⚖️' },
-    { id: 'limitations',     label: 'Limitations',     icon: '⚠️' },
-    { id: 'faq',             label: 'FAQ',              icon: '💬' },
+    { id: 'getting-started', label: 'Getting Started', icon: 'fa-solid fa-rocket' },
+    { id: 'url-mode',        label: 'URL Mode',        icon: 'fa-solid fa-globe' },
+    { id: 'folder-mode',     label: 'Folder Mode',     icon: 'fa-solid fa-folder-open' },
+    { id: 'configuration',   label: 'Configuration',   icon: 'fa-solid fa-gear' },
+    { id: 'pros-cons',       label: 'Pros & Cons',     icon: 'fa-solid fa-scale-balanced' },
+    { id: 'limitations',     label: 'Limitations',     icon: 'fa-solid fa-triangle-exclamation' },
+    { id: 'faq',             label: 'FAQ',             icon: 'fa-solid fa-comments' },
   ];
 
   faqs = [
     {
-      q: 'Is Densho completely free?',
-      a: 'Yes. Densho is free to download and use with no usage limits, no account and no hidden costs.',
+      q: 'Is Densho free for commercial and client delivery?',
+      a: 'Yes. Densho is free to download and use across internal, agency, and commercial projects with no account requirements or build limits.',
       open: false
     },
     {
-      q: 'Will URL mode work with any website?',
-      a: 'URL mode works with most web applications. Sites with strict CSP headers or Electron blocking may not display correctly.',
+      q: 'Will URL Mode work with every web application?',
+      a: 'URL Mode supports standard HTTP/HTTPS web apps. Sites enforcing strict X-Frame-Options or Content-Security-Policy headers may restrict embedded rendering.',
       open: false
     },
     {
-      q: 'Does folder mode need an internet connection?',
-      a: 'No. Folder mode is completely offline. Your files never leave your machine.',
+      q: 'Do Folder Mode applications work offline?',
+      a: 'Yes. Folder Mode bundles your compiled static assets directly inside the packaged desktop application so it runs offline at runtime. Note that Densho requires internet access during the initial npm install step when assembling the temporary build environment.',
       open: false
     },
     {
-      q: 'Why is the output file large?',
-      a: 'Densho uses Electron which bundles a full browser engine. This is standard for apps like VS Code and Slack.',
+      q: 'Why is the generated installer between 80 MB and 150 MB?',
+      a: 'Each packaged app includes Electron (Chromium + Node.js) to guarantee consistent rendering and desktop integration—the same model used by VS Code, Slack, and Discord.',
       open: false
     },
     {
-      q: 'Will antivirus flag my generated app?',
-      a: 'Some antivirus tools flag unsigned executables. Code signing support is on our roadmap.',
+      q: 'Why do unsigned builds trigger SmartScreen warnings?',
+      a: 'Windows SmartScreen flags unsigned executables until they establish publisher reputation or are signed with a code-signing certificate. Signed builds eliminate this prompt for public distribution.',
       open: false
     },
   ];

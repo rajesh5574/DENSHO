@@ -21,6 +21,15 @@ contextBridge.exposeInMainWorld('densho', {
   startBuild: (config) =>
     ipcRenderer.invoke('start-build', config),
 
+  cancelBuild: () =>
+    ipcRenderer.invoke('cancel-build'),
+
+  inspectFolder: (folderPath) =>
+    ipcRenderer.invoke('inspect-folder', folderPath),
+
+  openBuildLog: () =>
+    ipcRenderer.invoke('open-build-log'),
+
   onBuildLog: (callback) =>
     ipcRenderer.on('build-log', (_event, msg) => callback(msg)),
 

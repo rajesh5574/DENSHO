@@ -71,9 +71,9 @@
 /* ── TOP ── */
 .footer-top {
   display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 64px;
-  padding: 72px 0 56px;
+  grid-template-columns: minmax(280px, 1.2fr) minmax(0, 1.5fr);
+  gap: clamp(40px, 5vw, 80px);
+  padding: clamp(56px, 6vw, 76px) 0 48px;
   position: relative;
   z-index: 1;
 }
@@ -93,29 +93,34 @@
 }
 
 .footer-logo-wrap {
-  display: inline-block;
-  width: 200px;
-  transition: transform 0.3s, opacity 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(45, 212, 191, 0.25);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .footer-logo-wrap:hover {
-  transform: scale(1.03);
-  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(45, 212, 191, 0.45);
 }
 
 .footer-logo-img {
   width: 100%;
+  height: auto;
+  display: block;
   object-fit: contain;
-  /* Since logo has light bg, add a subtle dark bg for visibility */
-  filter: brightness(0.92) contrast(1.05);
-  border-radius: 12px;
 }
 
 .footer-tagline {
   font-size: 13.5px;
-  color: rgba(204,251,241,0.55);
+  color: rgba(204,251,241,0.62);
   line-height: 1.75;
-  max-width: 340px;
+  max-width: 390px;
   margin: 0;
 }
 

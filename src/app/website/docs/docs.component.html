@@ -5,21 +5,32 @@
     <div class="dh-orb dh-orb-2"></div>
   </div>
   <div class="container-xl position-relative">
-    <div class="docs-hero-inner">
-      <span class="badge-densho reveal">Documentation</span>
-      <h1 class="docs-hero-h1 reveal delay-1">
-        Everything you need<br>
-        <span class="docs-grad">to build with Densho.</span>
-      </h1>
-      <p class="docs-hero-sub reveal delay-2">
-        Step by step guides, configuration references,
-        limitations and honest pros and cons.
-      </p>
-      <div class="docs-hero-chips reveal delay-3">
-        <span class="dhc" *ngFor="let s of sections"
-          (click)="scrollTo(s.id)">
-          {{ s.icon }} {{ s.label }}
-        </span>
+    <div class="docs-hero-grid">
+      <div class="docs-hero-inner">
+        <span class="badge-densho docs-hero-badge reveal">Documentation · v1.0.0</span>
+        <h1 class="docs-hero-h1 reveal delay-1">
+          Everything you need<br>
+          <span class="docs-grad">to ship with Densho.</span>
+        </h1>
+        <p class="docs-hero-sub reveal delay-2">
+          Technical guides, configuration specifications, packaging
+          considerations, and architecture notes for production desktop builds.
+        </p>
+        <div class="docs-hero-chips reveal delay-3">
+          <span class="dhc" *ngFor="let s of sections"
+            (click)="scrollTo(s.id)">
+            <i [ngClass]="s.icon"></i> {{ s.label }}
+          </span>
+        </div>
+      </div>
+
+      <div class="docs-hero-card reveal delay-2">
+        <div class="dhc-title">Quick Reference</div>
+        <div class="dhc-row"><span>Host Platform</span><strong>Windows 10 / 11 (x64)</strong></div>
+        <div class="dhc-row"><span>Build Modes</span><strong>URL &amp; Folder</strong></div>
+        <div class="dhc-row"><span>Target Outputs</span><strong>NSIS · AppImage · deb · rpm</strong></div>
+        <div class="dhc-row"><span>Base Href (SPA)</span><strong><code>./</code> required</strong></div>
+        <div class="dhc-row"><span>Prerequisite</span><strong>Node.js on PATH</strong></div>
       </div>
     </div>
   </div>
@@ -39,7 +50,7 @@
               *ngFor="let s of sections"
               [class.active]="activeSection === s.id"
               (click)="scrollTo(s.id)">
-              <span class="sl-icon">{{ s.icon }}</span>
+              <i class="sl-icon" [ngClass]="s.icon"></i>
               <span>{{ s.label }}</span>
             </a>
           </nav>
@@ -58,7 +69,7 @@
         <!-- Getting Started -->
         <section class="doc-section reveal" id="getting-started">
           <div class="ds-header">
-            <span class="ds-icon">🚀</span>
+            <i class="ds-icon fa-solid fa-rocket"></i>
             <div>
               <h2 class="ds-title">Getting Started</h2>
               <p class="ds-subtitle">From zero to your first desktop app in minutes.</p>
@@ -97,7 +108,7 @@
           </div>
 
           <div class="ds-callout success">
-            <span class="dc-icon">✅</span>
+            <i class="dc-icon fa-solid fa-circle-check"></i>
             <div>
               <strong>No terminal required.</strong>
               Densho handles all the Electron and Node.js commands internally. You never need to open a terminal.
@@ -108,7 +119,7 @@
         <!-- URL Mode -->
         <section class="doc-section reveal" id="url-mode">
           <div class="ds-header">
-            <span class="ds-icon">🌐</span>
+            <i class="ds-icon fa-solid fa-globe"></i>
             <div>
               <h2 class="ds-title">URL Mode</h2>
               <p class="ds-subtitle">Wrap any live website into a native Windows app.</p>
@@ -159,7 +170,7 @@
           </div>
 
           <div class="ds-callout warning">
-            <span class="dc-icon">⚠️</span>
+            <i class="dc-icon fa-solid fa-triangle-exclamation"></i>
             <div>
               <strong>Internet required at runtime.</strong>
               The generated app will need an active internet connection to load your URL each time it is opened.
@@ -170,7 +181,7 @@
         <!-- Folder Mode -->
         <section class="doc-section reveal" id="folder-mode">
           <div class="ds-header">
-            <span class="ds-icon">📂</span>
+            <i class="ds-icon fa-solid fa-folder-open"></i>
             <div>
               <h2 class="ds-title">Folder Mode</h2>
               <p class="ds-subtitle">Bundle your local project into a fully offline executable.</p>
@@ -183,7 +194,7 @@
           </p>
 
           <div class="ds-callout info">
-            <span class="dc-icon">📌</span>
+            <i class="dc-icon fa-solid fa-thumbtack"></i>
             <div>
               <strong>Requirement:</strong>
               Your project folder must contain an <code>index.html</code> at the root level. This is the entry point Densho will load.
@@ -222,7 +233,7 @@
           </div>
 
           <div class="ds-callout success">
-            <span class="dc-icon">✅</span>
+            <i class="dc-icon fa-solid fa-circle-check"></i>
             <div>
               <strong>Fully offline output.</strong>
               The generated app runs entirely on the user's machine — no internet, no server, no external dependency.
@@ -233,7 +244,7 @@
         <!-- Configuration -->
         <section class="doc-section reveal" id="configuration">
           <div class="ds-header">
-            <span class="ds-icon">⚙️</span>
+            <i class="ds-icon fa-solid fa-gear"></i>
             <div>
               <h2 class="ds-title">Configuration</h2>
               <p class="ds-subtitle">Every option explained.</p>
@@ -277,7 +288,7 @@
         <!-- Pros and Cons -->
         <section class="doc-section reveal" id="pros-cons">
           <div class="ds-header">
-            <span class="ds-icon">⚖️</span>
+            <i class="ds-icon fa-solid fa-scale-balanced"></i>
             <div>
               <h2 class="ds-title">Pros & Cons</h2>
               <p class="ds-subtitle">An honest look at what Densho does well and where it has limits.</p>
@@ -287,7 +298,7 @@
           <div class="pros-cons-grid">
             <div class="pc-card pros-card">
               <div class="pc-header">
-                <span class="pc-icon">✅</span>
+                <i class="pc-icon fa-solid fa-circle-check"></i>
                 <h4>Strengths</h4>
               </div>
               <ul class="pc-list">
@@ -303,16 +314,16 @@
             </div>
             <div class="pc-card cons-card">
               <div class="pc-header">
-                <span class="pc-icon">⚠️</span>
+                <i class="pc-icon fa-solid fa-triangle-exclamation"></i>
                 <h4>Limitations</h4>
               </div>
               <ul class="pc-list">
-                <li>Output .exe is 80–150MB due to bundled Electron runtime</li>
-                <li>URL mode requires internet at runtime — always</li>
-                <li>Some websites block Electron rendering (CSP, X-Frame-Options)</li>
-                <li>Currently Windows only — Mac and Linux planned</li>
-                <li>Generated apps are unsigned — some antivirus tools may flag them</li>
-                <li>No auto-update mechanism in generated apps (yet)</li>
+                <li>Output size is typically 80–150 MB due to bundled Electron runtime</li>
+                <li>URL Mode requires active internet connectivity at runtime</li>
+                <li>Strict CSP or X-Frame-Options headers may block URL rendering</li>
+                <li>Building Linux targets from Windows may require a Linux host or WSL</li>
+                <li>Unsigned installers may trigger SmartScreen warnings on first run</li>
+                <li>Auto-update delivery is not bundled automatically in v1.0.0</li>
               </ul>
             </div>
           </div>
@@ -321,7 +332,7 @@
         <!-- Limitations -->
         <section class="doc-section reveal" id="limitations">
           <div class="ds-header">
-            <span class="ds-icon">⚠️</span>
+            <i class="ds-icon fa-solid fa-triangle-exclamation"></i>
             <div>
               <h2 class="ds-title">Known Limitations</h2>
               <p class="ds-subtitle">What to expect and how to work around it.</p>
@@ -330,31 +341,31 @@
 
           <div class="limit-list">
             <div class="limit-item">
-              <div class="limit-icon">📦</div>
+              <i class="limit-icon fa-solid fa-box-archive"></i>
               <div class="limit-body">
                 <h4>Large output file size</h4>
                 <p>All Electron apps bundle a full browser runtime. Expect 80–150MB per app. This is the same for VS Code, Slack, Discord and all other Electron-based tools. There is no way around this with the current architecture.</p>
               </div>
             </div>
             <div class="limit-item">
-              <div class="limit-icon">🔒</div>
+              <i class="limit-icon fa-solid fa-lock"></i>
               <div class="limit-body">
                 <h4>Site security restrictions (URL Mode)</h4>
                 <p>Some websites use security headers like <code>X-Frame-Options: DENY</code> or strict <code>Content-Security-Policy</code> rules that prevent them from loading inside an Electron window. If a site works in a normal browser but not in URL mode, this is likely the cause.</p>
               </div>
             </div>
             <div class="limit-item">
-              <div class="limit-icon">🛡️</div>
+              <i class="limit-icon fa-solid fa-shield-halved"></i>
               <div class="limit-body">
                 <h4>Unsigned executable warnings</h4>
                 <p>Without a code signing certificate, some antivirus software or Windows SmartScreen may show a warning when running the generated .exe. This is expected for unsigned software. Code signing support is on the Densho roadmap.</p>
               </div>
             </div>
             <div class="limit-item">
-              <div class="limit-icon">🖥️</div>
+              <i class="limit-icon fa-solid fa-desktop"></i>
               <div class="limit-body">
-                <h4>Windows only (currently)</h4>
-                <p>Densho currently generates Windows .exe files only. Mac (.dmg) and Linux (AppImage) support is planned for a future release.</p>
+                <h4>Cross-platform packaging hosts</h4>
+                <p>Densho generates Windows NSIS installers (.exe) natively on Windows and supports Linux target configuration (AppImage, .deb, .rpm). Building Linux artifacts cleanly often requires running on Linux or WSL; macOS (.dmg) packaging is not included in v1.0.0.</p>
               </div>
             </div>
           </div>
@@ -363,7 +374,7 @@
         <!-- FAQ -->
         <section class="doc-section reveal" id="faq">
           <div class="ds-header">
-            <span class="ds-icon">💬</span>
+            <i class="ds-icon fa-solid fa-comments"></i>
             <div>
               <h2 class="ds-title">FAQ</h2>
               <p class="ds-subtitle">Quick answers to common questions.</p>

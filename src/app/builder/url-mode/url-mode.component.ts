@@ -1,8 +1,10 @@
-import { Component, AfterViewInit, OnDestroy, inject, NgZone } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, OnInit, inject, NgZone } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ElectronService } from '../../shared/services/electron.service';
+import { ElectronService, NodeCheckResult } from '../../shared/services/electron.service';
+
+const LAST_OUTPUT_KEY = 'densho_last_output_path';
 
 @Component({
   selector: 'app-url-mode',
@@ -11,11 +13,21 @@ import { ElectronService } from '../../shared/services/electron.service';
   templateUrl: './url-mode.component.html',
   styleUrls: ['./url-mode.component.css']
 })
-export class UrlModeComponent implements AfterViewInit, OnDestroy {
+export class UrlModeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private electron: ElectronService = inject(ElectronService);
+  nodeStatus: NodeCheckResult | null = null;
+  logsCopied = false;
 
   constructor(private zone: NgZone) { }
+
+  async ngOnInit(): Promise<void> {
+    const savedOutput = localStorage.getItem(LAST_OUTPUT_KEY);
+    if (savedOutput) {
+      this.form.outputPath = savedOutput;
+    }
+    this.nodeStatus = await this.electron.checkNode();
+  }
 
   form = {
     appName: '',
@@ -24,23 +36,77 @@ export class UrlModeComponent implements AfterViewInit, OnDestroy {
     outputPath: '',
     windowWidth: 1280,
     windowHeight: 800,
+    platform: 'windows',
+    linuxTargets: ['AppImage', 'deb', 'rpm'],
   };
+
+  platforms = [
+    {
+      id: 'windows',
+      label: 'Windows',
+      icon: 'fa-brands fa-windows',
+      desc: 'Generates .exe installer',
+      tag: '.exe'
+    },
+    {
+      id: 'linux',
+      label: 'Linux',
+      icon: 'fa-brands fa-linux',
+      desc: 'Generates AppImage, .deb, .rpm',
+      tag: 'AppImage · deb · rpm'
+    },
+    {
+      id: 'both',
+      label: 'Both',
+      icon: 'fa-solid fa-laptop-code',
+      desc: 'Windows + Linux in one build',
+      tag: 'All platforms'
+    },
+  ];
+
+  linuxFormats = [
+    { id: 'AppImage', label: 'AppImage', desc: 'Universal — works on all distros' },
+    { id: 'deb', label: '.deb', desc: 'Ubuntu / Debian' },
+    { id: 'rpm', label: '.rpm', desc: 'Fedora / RedHat' },
+  ];
+
+  setPlatform(id: string) {
+    this.form.platform = id;
+  }
+
+  toggleLinuxTarget(target: string) {
+    const idx = this.form.linuxTargets.indexOf(target);
+    if (idx > -1) {
+      this.form.linuxTargets = this.form.linuxTargets.filter(t => t !== target);
+    } else {
+      this.form.linuxTargets = [...this.form.linuxTargets, target];
+    }
+  }
 
   buildState: 'idle' | 'building' | 'success' | 'error' = 'idle';
   buildLogs: string[] = [];
   iconPreview: string | null = null;
 
   get isFormValid(): boolean {
+    const hasValidLinuxTargets =
+      this.form.platform === 'windows' || this.form.linuxTargets.length > 0;
+    const nodeOk = !this.electron.isElectron || this.nodeStatus?.installed !== false;
     return !!(
       this.form.appName.trim() &&
       this.form.url.trim() &&
-      this.form.outputPath.trim()
+      this.form.outputPath.trim() &&
+      hasValidLinuxTargets &&
+      nodeOk
     );
   }
 
   get isValidUrl(): boolean {
-    try { new URL(this.form.url); return true; }
-    catch { return false; }
+    try {
+      const parsed = new URL(this.form.url);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
   }
 
   onIconSelect(event: Event) {
@@ -64,7 +130,10 @@ export class UrlModeComponent implements AfterViewInit, OnDestroy {
 
   async browseOutputFolder() {
     const path = await this.electron.selectFolder();
-    if (path) this.form.outputPath = path;
+    if (path) {
+      this.form.outputPath = path;
+      localStorage.setItem(LAST_OUTPUT_KEY, path);
+    }
   }
 
   async browseIcon() {
@@ -91,7 +160,8 @@ export class UrlModeComponent implements AfterViewInit, OnDestroy {
 
     if (this.electron.isElectron) {
 
-      // Step 1 — Setup listener FIRST
+      // Step 1 — Reset any stale listener and register FIRST
+      window.densho.offBuildLog();
       window.densho.onBuildLog((msg: string) => {
         this.zone.run(() => {  // ← forces Angular to detect changes
           this.buildLogs = [...this.buildLogs, msg];
@@ -110,13 +180,13 @@ export class UrlModeComponent implements AfterViewInit, OnDestroy {
         });
       });
 
-      // Step 2 — Then trigger build after short delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
+      // Step 2 — Trigger build
       window.densho.startBuild({
-        mode: 'url',        // ← was 'folder'
+        mode: 'url',
+        platform: this.form.platform as any,
+        linuxTargets: this.form.linuxTargets,
         appName: this.form.appName,
-        url: this.form.url, // ← was folderPath
+        url: this.form.url,
         iconPath: this.form.iconPath,
         outputPath: this.form.outputPath,
         windowWidth: this.form.windowWidth,
@@ -155,9 +225,26 @@ export class UrlModeComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  async cancelBuild() {
+    await this.electron.cancelBuild();
+  }
+
+  async copyLogs() {
+    try {
+      await navigator.clipboard.writeText(this.buildLogs.join('\n'));
+      this.logsCopied = true;
+      setTimeout(() => (this.logsCopied = false), 2000);
+    } catch { }
+  }
+
+  async openLogFile() {
+    await this.electron.openBuildLog();
+  }
+
   resetBuild() {
     this.buildState = 'idle';
     this.buildLogs = [];
+    this.logsCopied = false;
     this.electron.offBuildLog();
   }
 

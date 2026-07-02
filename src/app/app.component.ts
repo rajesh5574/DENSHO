@@ -27,9 +27,9 @@ export class AppComponent {
 
   constructor(private router: Router) {
     this.router.events
-      .pipe(filter(e => e instanceof NavigationEnd))
-      .subscribe((e: any) => {
-        this.isBuilderRoute = e.url.startsWith('/builder');
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
+        this.isBuilderRoute = e.urlAfterRedirects.startsWith('/builder');
       });
   }
 }

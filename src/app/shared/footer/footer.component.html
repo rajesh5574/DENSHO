@@ -18,19 +18,19 @@
       <!-- Brand -->
       <div class="footer-brand">
         <a routerLink="/" class="footer-logo-wrap">
-          <img src="assets/images/logo-name.png"
+          <img src="assets/images/logo-name.webp"
             alt="Densho"
             class="footer-logo-img" />
         </a>
         <p class="footer-tagline">
-          Densho converts your web project into a native Windows
-          executable — running entirely on your machine, under your
-          brand, on your terms.
+          Desktop packaging engineered for web teams. Convert any web
+          application into a production-ready Windows or Linux executable
+          locally — with zero cloud dependency and full brand ownership.
         </p>
         <div class="footer-chips">
-          <span class="footer-chip">Free Forever</span>
-          <span class="footer-chip">No Cloud</span>
-          <span class="footer-chip">Windows Native</span>
+          <span class="footer-chip">Local Build Engine</span>
+          <span class="footer-chip">Zero Cloud</span>
+          <span class="footer-chip">Windows &amp; Linux</span>
         </div>
       </div>
 
@@ -41,7 +41,7 @@
           <div class="footer-col-title">Product</div>
           <ul>
             <li><a routerLink="/features">Features</a></li>
-            <li><a routerLink="/how-it-works">How it works</a></li>
+            <li><a routerLink="/how-it-works">How It Works</a></li>
             <li><a routerLink="/download">Download</a></li>
             <li><a routerLink="/docs">Documentation</a></li>
           </ul>
@@ -50,10 +50,10 @@
         <div class="footer-col">
           <div class="footer-col-title">Build Modes</div>
           <ul>
-            <li><a routerLink="/builder/url">URL to Desktop</a></li>
-            <li><a routerLink="/builder/folder">Folder to Desktop</a></li>
-            <li><a routerLink="/how-it-works">Build Process</a></li>
-            <li><a routerLink="/docs">Limitations</a></li>
+            <li><a routerLink="/builder/url">URL Packaging</a></li>
+            <li><a routerLink="/builder/folder">Folder Bundling</a></li>
+            <li><a routerLink="/docs" fragment="configuration">Configuration</a></li>
+            <li><a routerLink="/docs" fragment="limitations">System Notes</a></li>
           </ul>
         </div>
 
@@ -61,9 +61,13 @@
           <div class="footer-col-title">Resources</div>
           <ul>
             <li><a routerLink="/docs">Getting Started</a></li>
-            <li><a routerLink="/docs">FAQ</a></li>
-            <li><a href="#">Changelog</a></li>
-            <li><a href="#">Report a Bug</a></li>
+            <li><a routerLink="/docs">Technical FAQ</a></li>
+            <li><a routerLink="/download">Release v1.0.0</a></li>
+            <li>
+              <a href="https://rajeshr-portfolio.web.app/" target="_blank" rel="noopener noreferrer">
+                Developer Portfolio <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px; margin-left:4px;"></i>
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -76,14 +80,14 @@
     <!-- Bottom bar -->
     <div class="footer-bottom">
       <div class="footer-copy">
-        © {{ currentYear }} Densho. Built for developers who ship.
+        © {{ currentYear }} Densho. All rights reserved.
       </div>
       <div class="footer-bottom-right">
-        <a href="#">Privacy Policy</a>
+        <a routerLink="/docs">Documentation</a>
         <span class="footer-dot"></span>
-        <a href="#">Terms of Use</a>
+        <a routerLink="/download">Windows Installer</a>
         <span class="footer-dot"></span>
-        <a href="#">Contact</a>
+        <a href="https://rajeshr-portfolio.web.app/" target="_blank" rel="noopener noreferrer">Built by Rajesh R</a>
       </div>
     </div>
 

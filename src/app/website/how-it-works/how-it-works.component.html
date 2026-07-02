@@ -1,1 +1,70 @@
-<p>how-it-works works!</p>
+<section class="hiw-hero">
+  <div class="hiw-bg">
+    <div class="hiw-orb hiw-orb-1"></div>
+    <div class="hiw-orb hiw-orb-2"></div>
+  </div>
+  <div class="container-xl position-relative">
+    <div class="hiw-hero-inner">
+      <span class="badge-densho">Build Pipeline</span>
+      <h1 class="hiw-h1">How Densho packages<br>your web application.</h1>
+      <p class="hiw-sub">
+        A transparent three-stage local workflow powered by Electron and
+        electron-builder—zero cloud queues, zero manual manifest editing.
+      </p>
+      <div class="hiw-actions">
+        <a routerLink="/download" class="btn-densho-primary">Download for Windows</a>
+        <a routerLink="/docs" class="btn-densho-ghost">Read Technical Docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-xl">
+    <div class="section-header">
+      <span class="badge-densho">Three-Stage Pipeline</span>
+      <h2 class="section-h2">Deterministic from source to installer.</h2>
+    </div>
+
+    <div class="hiw-stage-grid">
+      <div class="hiw-stage-card" *ngFor="let s of stages">
+        <div class="hsc-top">
+          <span class="hsc-num">{{ s.num }}</span>
+          <span class="hsc-tag">{{ s.tag }}</span>
+        </div>
+        <h3 class="hsc-title">{{ s.title }}</h3>
+        <p class="hsc-desc">{{ s.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container-xl">
+    <div class="section-header">
+      <span class="badge-densho">Packaging Modes</span>
+      <h2 class="section-h2">Choose the model that fits your product.</h2>
+    </div>
+
+    <div class="hiw-mode-grid">
+      <div class="hiw-mode-card" *ngFor="let m of modes">
+        <div class="hmc-header">
+          <h3>{{ m.title }}</h3>
+          <span class="badge-densho">{{ m.badge }}</span>
+        </div>
+        <p class="hmc-desc">{{ m.desc }}</p>
+        <ul class="hmc-list">
+          <li *ngFor="let item of m.items">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{{ item }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hiw-bottom-cta">
+      <a routerLink="/download" class="btn-densho-primary">Download Densho v1.0.0</a>
+      <a routerLink="/features" class="btn-densho-ghost">View All Capabilities</a>
+    </div>
+  </div>
+</section>

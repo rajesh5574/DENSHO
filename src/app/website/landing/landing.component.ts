@@ -13,79 +13,79 @@ export class LandingComponent implements AfterViewInit {
 
   features = [
     {
-      title: 'Local Build Engine',
-      desc: 'The entire build process runs on your machine using Electron under the hood. No uploads. No servers. No internet required for folder builds.',
-      icon: 'bi bi-cpu', // engine / processing
+      title: 'Local-First Build Engine',
+      desc: 'Every build executes directly on your workstation through Electron and electron-builder. Source code, assets, and branding never leave your machine.',
+      icon: 'fa-solid fa-microchip',
     },
     {
-      title: 'Two Build Modes',
-      desc: 'URL mode wraps any live website into a desktop window. Folder mode bundles your local build files into a fully offline executable. You pick.',
-      icon: 'bi bi-layers', // multiple modes/layers
+      title: 'Dual Packaging Modes',
+      desc: 'Wrap a hosted web application as a dedicated desktop client with URL Mode, or bundle a compiled front-end build into a self-contained app with Folder Mode.',
+      icon: 'fa-solid fa-layer-group',
     },
     {
-      title: 'Complete Brand Control',
-      desc: 'Define your app name, choose your icon, set your exact output path. The final product carries zero Densho branding — it is entirely yours.',
-      icon: 'bi bi-palette', // customization / branding
+      title: 'White-Label Brand Control',
+      desc: 'Configure your application name, custom icon, window dimensions, and output destination. Generated installers ship exclusively under your brand.',
+      icon: 'fa-solid fa-palette',
     },
     {
-      title: 'Genuine Windows Output',
-      desc: 'The result is a real installable .exe — not a script, not a launcher. A proper Windows application your users can install and trust.',
-      icon: 'bi bi-windows', // Windows app
+      title: 'Production Installers',
+      desc: 'Output standard Windows NSIS installers (.exe) plus optional Linux packages (AppImage, .deb, .rpm) ready for enterprise distribution and client delivery.',
+      icon: 'fa-brands fa-windows',
     },
     {
-      title: 'Live Build Console',
-      desc: 'Watch every step of the build process in real time. Full transparency from dependency install to final packaging — no black boxes.',
-      icon: 'bi bi-terminal', // console/logs
+      title: 'Real-Time Build Telemetry',
+      desc: 'Monitor every stage of packaging—file staging, dependency setup, and installer compilation—directly inside a transparent live console.',
+      icon: 'fa-solid fa-terminal',
     },
     {
-      title: 'Built for Professionals',
-      desc: 'Designed for developers, agencies and teams who need to deliver desktop apps without learning a new stack or changing their workflow.',
-      icon: 'bi bi-people', // professionals/team
+      title: 'Framework-Agnostic Workflow',
+      desc: 'Ship desktop clients from Angular, React, Vue, Vite, or static HTML without rewriting business logic or adopting a separate desktop framework.',
+      icon: 'fa-solid fa-users',
     },
   ];
 
   steps = [
     {
       number: '01',
-      title: 'Select your source',
-      desc: 'Choose URL mode to wrap any live web application, or Folder mode to package your locally built project. Both paths lead to the same result — a native Windows app.',
+      title: 'Select your application source',
+      desc: 'Choose URL Mode for a live web platform or Folder Mode for a compiled production directory containing index.html.',
     },
     {
       number: '02',
-      title: 'Configure your application',
-      desc: 'Set your application name, upload your icon, and define where the final .exe should be saved. Every detail is in your hands.',
+      title: 'Define brand & platform targets',
+      desc: 'Specify the product name, application icon, default window geometry, target platforms, and output directory.',
     },
     {
       number: '03',
-      title: 'Build and deliver',
-      desc: 'Hit build. Densho invokes the local build engine, streams live progress logs, and delivers your finished Windows executable — ready to ship.',
+      title: 'Package and distribute',
+      desc: 'Start the local build, follow real-time console output, and retrieve a clean, installable desktop package ready for deployment.',
     },
   ];
 
   faqs = [
     {
-      question: 'Is Densho completely free?',
-      answer: 'Yes. Densho is free to download and use with no usage limits, no account and no hidden costs.',
+      question: 'Is Densho licensed for commercial and client projects?',
+      answer: 'Yes. Densho is free to use for internal tools, SaaS clients, and commercial deliverables with no seat fees, account sign-up, or build caps.',
       open: false
     },
     {
-      question: 'Will URL mode work with any website?',
-      answer: 'URL mode works with the majority of web applications. Sites that enforce strict security headers or block external rendering may have limited compatibility.',
+      question: 'Does URL Mode support every web application?',
+      answer: 'URL Mode supports standard HTTPS web applications. Properties that enforce strict framing or Content-Security-Policy restrictions may limit embedded window rendering.',
       open: false
     },
     {
-      question: 'Does folder mode need an internet connection?',
-      answer: 'No. Folder mode operates entirely offline. Your files stay on your machine from start to finish.',
+      question: 'Does the packaged app require internet access?',
+      answer: 'Applications packaged with Folder Mode run entirely offline from local bundled assets. URL Mode clients load remote content and require connectivity at runtime.',
       open: false
     },
     {
-      question: 'Why is the output file large?',
-      answer: 'Densho uses Electron, which bundles a lightweight browser engine with your app. This is standard for all Electron-based desktop applications including VS Code and Slack.',
+      question: 'Why are generated executables typically 80–150 MB?',
+      answer: 'Densho packages applications with Electron, bundling a dedicated Chromium runtime and Node.js layer—the same architecture powering VS Code, Slack, and Discord.',
       open: false
     },
     {
-      question: 'Will antivirus software flag my app?',
-      answer: 'Some antivirus tools flag unsigned executables by default. This is a known limitation of unsigned builds. Code signing support is on our roadmap.',
+      question: 'How should we handle SmartScreen or antivirus prompts?',
+      answer: 'Unsigned Windows executables may trigger default SmartScreen warnings during initial launch. For wide public distribution, signing generated binaries with an Authenticode certificate is recommended.',
       open: false
     },
   ];

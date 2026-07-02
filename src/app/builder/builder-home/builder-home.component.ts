@@ -1,6 +1,7 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ElectronService, NodeCheckResult } from '../../shared/services/electron.service';
 
 @Component({
   selector: 'app-builder-home',
@@ -9,12 +10,18 @@ import { CommonModule } from '@angular/common';
   templateUrl: './builder-home.component.html',
   styleUrls: ['./builder-home.component.css']
 })
-export class BuilderHomeComponent implements AfterViewInit {
+export class BuilderHomeComponent implements OnInit, AfterViewInit {
+  private electron = inject(ElectronService);
+  nodeStatus: NodeCheckResult | null = null;
+
+  async ngOnInit(): Promise<void> {
+    this.nodeStatus = await this.electron.checkNode();
+  }
 
   modes = [
     {
       id: 'url',
-      icon: '🌐',
+      icon: 'fa-solid fa-globe',
       title: 'URL Mode',
       subtitle: 'Wrap a live website',
       desc: 'Convert any live web application into a native Windows desktop app. The app loads your URL inside a dedicated Electron window.',
@@ -31,7 +38,7 @@ export class BuilderHomeComponent implements AfterViewInit {
     },
     {
       id: 'folder',
-      icon: '📂',
+      icon: 'fa-solid fa-folder-open',
       title: 'Folder Mode',
       subtitle: 'Bundle a local project',
       desc: 'Package your locally built web project into a fully offline Windows executable. No internet required to run the generated app.',

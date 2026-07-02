@@ -10,81 +10,141 @@
   <div class="hero-orb hero-orb-3"></div>
 
   <div class="container-xl position-relative">
-    <div class="hero-inner">
+    <div class="hero-grid">
 
-      <!-- Badge -->
-      <div class="hero-badge reveal">
-        <span class="hero-badge-dot"></span>
-        Offline · Local · Yours
+      <!-- Left: Messaging -->
+      <div class="hero-inner">
+        <div class="hero-badge reveal">
+          <span class="hero-badge-dot"></span>
+          Local-First · White-Label · Production Ready
+        </div>
+
+        <h1 class="hero-h1 reveal delay-1">
+          Ship your web app as<br>
+          <span class="hero-grad">native desktop software.</span>
+        </h1>
+
+        <p class="hero-sub reveal delay-2">
+          Densho packages your live URL or compiled web build into installable
+          Windows and Linux executables—running locally on your machine, with
+          zero cloud uploads and complete ownership of your brand.
+        </p>
+
+        <div class="hero-cta reveal delay-3">
+          <a routerLink="/download" class="btn-densho-primary hero-btn-p">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download for Windows
+          </a>
+          <a routerLink="/docs" class="btn-densho-ghost hero-btn-g">
+            Read Documentation
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-trust reveal delay-4">
+          <span class="trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            No account required
+          </span>
+          <span class="trust-sep"></span>
+          <span class="trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Zero cloud dependency
+          </span>
+          <span class="trust-sep"></span>
+          <span class="trust-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Windows &amp; Linux targets
+          </span>
+        </div>
       </div>
 
-      <!-- Headline -->
-      <h1 class="hero-h1 reveal delay-1">
-        Your web project.<br>
-        <span class="hero-grad">Now a desktop app.</span>
-      </h1>
+      <!-- Right: Commercial Builder Preview -->
+      <div class="hero-visual reveal delay-2" aria-hidden="true">
+        <div class="preview-window">
+          <div class="pw-topbar">
+            <div class="pw-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="pw-title">Densho Builder · v1.0.0</span>
+            <span class="pw-pill">Local Engine</span>
+          </div>
 
-      <!-- Sub -->
-      <p class="hero-sub reveal delay-2">
-        Densho takes your web application and packages it into a native
-        Windows executable — running entirely on your machine, under your
-        brand, on your terms.
-      </p>
+          <div class="pw-body">
+            <div class="pw-field-row">
+              <div class="pw-chip active">
+                <i class="fa-solid fa-folder-open"></i> Folder Mode
+              </div>
+              <div class="pw-chip">
+                <i class="fa-solid fa-globe"></i> URL Mode
+              </div>
+            </div>
 
-      <!-- CTAs -->
-      <div class="hero-cta reveal delay-3">
-        <a routerLink="/download" class="btn-densho-primary hero-btn-p">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Download Densho — Free
-        </a>
-        <a routerLink="/docs" class="btn-densho-ghost hero-btn-g">
-          See how it works
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </a>
-      </div>
+            <div class="pw-spec-grid">
+              <div class="pw-spec">
+                <span class="pw-label">Application</span>
+                <span class="pw-val">Acme Console</span>
+              </div>
+              <div class="pw-spec">
+                <span class="pw-label">Target</span>
+                <span class="pw-val">Win x64 · NSIS</span>
+              </div>
+              <div class="pw-spec">
+                <span class="pw-label">Source</span>
+                <span class="pw-val">./dist/browser</span>
+              </div>
+              <div class="pw-spec">
+                <span class="pw-label">Runtime</span>
+                <span class="pw-val">Offline Ready</span>
+              </div>
+            </div>
 
-      <!-- Trust strip -->
-      <div class="hero-trust reveal delay-4">
-        <span class="trust-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          No account required
-        </span>
-        <span class="trust-sep"></span>
-        <span class="trust-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          No cloud dependency
-        </span>
-        <span class="trust-sep"></span>
-        <span class="trust-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          Windows 10 / 11
-        </span>
+            <div class="pw-console">
+              <div class="pw-log"><span>$</span> Staging compiled project assets...</div>
+              <div class="pw-log"><span>$</span> Applying custom icon &amp; window spec...</div>
+              <div class="pw-log ok"><span>✓</span> Packaging Acme Console Setup.exe</div>
+              <div class="pw-log ok"><span>✓</span> Build complete — ready to ship</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stat-strip">
+          <div class="hss-item">
+            <strong>100%</strong>
+            <span>Local Builds</span>
+          </div>
+          <div class="hss-sep"></div>
+          <div class="hss-item">
+            <strong>0</strong>
+            <span>Densho Branding</span>
+          </div>
+          <div class="hss-sep"></div>
+          <div class="hss-item">
+            <strong>∞</strong>
+            <span>Commercial Builds</span>
+          </div>
+        </div>
       </div>
 
     </div>
-  </div>
-
-  <!-- Scroll cue -->
-  <div class="scroll-cue">
-    <div class="scroll-cue-line"></div>
   </div>
 
 </section>
@@ -94,17 +154,17 @@
   <div class="container-xl">
 
     <div class="section-header reveal">
-      <span class="badge-densho">Why developers choose Densho</span>
-      <h2 class="section-h2">No cloud. No code.<br>No compromise.</h2>
+      <span class="badge-densho">Platform Capabilities</span>
+      <h2 class="section-h2">Engineered for teams<br>that ship desktop software.</h2>
       <p class="section-sub">
-        Everything you need to ship a desktop app — nothing you don't.
+        Predictable local packaging, complete branding freedom, and production installer outputs without maintaining complex build pipelines.
       </p>
     </div>
 
     <div class="features-grid">
       <div class="feat-card reveal" *ngFor="let f of features; let i = index"
-        [style.animation-delay]="(i * 0.08) + 's'">
-        <i  class="feat-icon" [class]="f.icon"></i>
+        [style.transition-delay]="(i * 0.06) + 's'">
+        <i class="feat-icon" [ngClass]="f.icon"></i>
         <h3 class="feat-title">{{ f.title }}</h3>
         <p class="feat-desc">{{ f.desc }}</p>
         <div class="feat-line"></div>
@@ -119,25 +179,22 @@
   <div class="container-xl">
 
     <div class="section-header reveal">
-      <span class="badge-densho">Simple by design. Powerful by default.</span>
-      <h2 class="section-h2">From source to desktop<br>in three steps.</h2>
+      <span class="badge-densho">Workflow</span>
+      <h2 class="section-h2">From web build to installer<br>in three steps.</h2>
       <p class="section-sub">
-        No terminal knowledge required. No config files. No guesswork.
+        Designed for speed and clarity—no CLI scripts, manual manifests, or external CI configuration required.
       </p>
     </div>
 
-    <div class="steps-wrap">
-      <div class="steps-line"></div>
-      <div class="steps-grid">
-        <div class="step-card reveal" *ngFor="let s of steps; let i = index" [style.animation-delay]="(i * 0.12) + 's'">
-          <div class="step-num-wrap">
-            <div class="step-num">{{ s.number }}</div>
-          </div>
-          <div class="step-body">
-            <h3 class="step-title">{{ s.title }}</h3>
-            <p class="step-desc">{{ s.desc }}</p>
-          </div>
+    <div class="steps-grid-horizontal">
+      <div class="step-card-h reveal" *ngFor="let s of steps; let i = index"
+        [style.transition-delay]="(i * 0.1) + 's'">
+        <div class="step-card-top">
+          <div class="step-num">{{ s.number }}</div>
+          <div class="step-connector" *ngIf="i < steps.length - 1"></div>
         </div>
+        <h3 class="step-title">{{ s.title }}</h3>
+        <p class="step-desc">{{ s.desc }}</p>
       </div>
     </div>
 
@@ -147,30 +204,43 @@
 <!-- ══ FAQ ══ -->
 <section class="section section-alt" id="faq">
   <div class="container-xl">
+    <div class="faq-layout">
 
-    <div class="section-header reveal">
-      <span class="badge-densho">Got questions</span>
-      <h2 class="section-h2">Straight answers.</h2>
-    </div>
+      <div class="faq-aside reveal">
+        <span class="badge-densho">Frequently Asked</span>
+        <h2 class="section-h2 faq-heading">Clear answers before you build.</h2>
+        <p class="faq-aside-sub">
+          Everything teams evaluate when choosing a local desktop packager for internal software or client delivery.
+        </p>
+        <a routerLink="/docs" class="btn-densho-ghost">
+          Explore Full Docs
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
 
-    <div class="faq-list">
-      <div class="faq-item reveal" *ngFor="let faq of faqs; let i = index" [class.open]="faq.open"
-        (click)="toggleFaq(i)">
-        <div class="faq-q">
-          <span>{{ faq.question }}</span>
-          <div class="faq-chevron" [class.rotated]="faq.open">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
+      <div class="faq-list">
+        <div class="faq-item reveal" *ngFor="let faq of faqs; let i = index" [class.open]="faq.open"
+          (click)="toggleFaq(i)">
+          <div class="faq-q">
+            <span>{{ faq.question }}</span>
+            <div class="faq-chevron" [class.rotated]="faq.open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+          <div class="faq-a" [class.open]="faq.open">
+            <p>{{ faq.answer }}</p>
           </div>
         </div>
-        <div class="faq-a" [class.open]="faq.open">
-          <p>{{ faq.answer }}</p>
-        </div>
       </div>
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -179,23 +249,22 @@
   <div class="cta-bg">
     <div class="cta-orb cta-orb-1"></div>
     <div class="cta-orb cta-orb-2"></div>
-    <canvas id="cta-canvas" class="cta-canvas"></canvas>
   </div>
   <div class="container-xl position-relative">
     <div class="cta-inner reveal">
-      <span class="badge-densho cta-badge">Free Download</span>
+      <span class="badge-densho cta-badge">Densho v1.0.0</span>
       <h2 class="cta-h2">
-        The fastest way to ship<br>a Windows desktop app.
+        Deliver desktop apps with<br>confidence and speed.
       </h2>
       <p class="cta-sub">
-        One download. One install. Unlimited builds —<br>
-        all local, all offline, all yours.
+        Install once on Windows and produce unlimited branded desktop builds—<br class="d-none d-md-inline">
+        locally executed, transparent, and ready for distribution.
       </p>
       <div class="cta-badges">
-        <span>Free Forever</span>
-        <span>No Account</span>
-        <span>No Cloud</span>
-        <span>Windows Native</span>
+        <span>Commercial Ready</span>
+        <span>Zero Cloud Uploads</span>
+        <span>White-Label Output</span>
+        <span>Windows &amp; Linux</span>
       </div>
       <div class="cta-btns">
         <a routerLink="/download" class="btn-densho-primary cta-btn-p">
@@ -207,12 +276,12 @@
           </svg>
           Download Densho for Windows
         </a>
-        <a routerLink="/docs" class="btn-densho-ghost cta-btn-g">
-          Read the Documentation
+        <a routerLink="/features" class="btn-densho-ghost cta-btn-g">
+          Compare Capabilities
         </a>
       </div>
       <p class="cta-note">
-        Compatible with Windows 10 and 11 · Approximately 120MB · Built on Electron
+        Windows 10 / 11 (64-bit) · Approx. 120 MB · Powered by Electron
       </p>
     </div>
   </div>

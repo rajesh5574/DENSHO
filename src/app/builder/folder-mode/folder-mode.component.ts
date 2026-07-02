@@ -1,8 +1,10 @@
-import { Component, inject, NgZone, OnDestroy } from '@angular/core';
+import { Component, inject, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ElectronService } from '../../shared/services/electron.service';
+import { ElectronService, FolderInspectionResult, NodeCheckResult } from '../../shared/services/electron.service';
+
+const LAST_OUTPUT_KEY = 'densho_last_output_path';
 
 @Component({
   selector: 'app-folder-mode',
@@ -11,11 +13,22 @@ import { ElectronService } from '../../shared/services/electron.service';
   templateUrl: './folder-mode.component.html',
   styleUrls: ['./folder-mode.component.css']
 })
-export class FolderModeComponent implements OnDestroy {
+export class FolderModeComponent implements OnInit, OnDestroy {
 
   private electron: ElectronService = inject(ElectronService);
+  nodeStatus: NodeCheckResult | null = null;
+  folderCheck: FolderInspectionResult | null = null;
+  logsCopied = false;
 
   constructor(private zone: NgZone) { }
+
+  async ngOnInit(): Promise<void> {
+    const savedOutput = localStorage.getItem(LAST_OUTPUT_KEY);
+    if (savedOutput) {
+      this.form.outputPath = savedOutput;
+    }
+    this.nodeStatus = await this.electron.checkNode();
+  }
 
   form = {
     appName: '',
@@ -24,7 +37,52 @@ export class FolderModeComponent implements OnDestroy {
     outputPath: '',
     windowWidth: 1280,
     windowHeight: 800,
+    platform: 'windows',
+    linuxTargets: ['AppImage', 'deb', 'rpm'],
   };
+
+  platforms = [
+    {
+      id: 'windows',
+      label: 'Windows',
+      icon: 'fa-brands fa-windows',
+      desc: 'Generates .exe installer',
+      tag: '.exe'
+    },
+    {
+      id: 'linux',
+      label: 'Linux',
+      icon: 'fa-brands fa-linux',
+      desc: 'Generates AppImage, .deb, .rpm',
+      tag: 'AppImage · deb · rpm'
+    },
+    {
+      id: 'both',
+      label: 'Both',
+      icon: 'fa-solid fa-laptop-code',
+      desc: 'Windows + Linux in one build',
+      tag: 'All platforms'
+    },
+  ];
+
+  linuxFormats = [
+    { id: 'AppImage', label: 'AppImage', desc: 'Universal — works on all distros' },
+    { id: 'deb', label: '.deb', desc: 'Ubuntu / Debian' },
+    { id: 'rpm', label: '.rpm', desc: 'Fedora / RedHat' },
+  ];
+
+  setPlatform(id: string) {
+    this.form.platform = id;
+  }
+
+  toggleLinuxTarget(target: string) {
+    const idx = this.form.linuxTargets.indexOf(target);
+    if (idx > -1) {
+      this.form.linuxTargets = this.form.linuxTargets.filter(t => t !== target);
+    } else {
+      this.form.linuxTargets = [...this.form.linuxTargets, target];
+    }
+  }
 
   buildState: 'idle' | 'building' | 'success' | 'error' = 'idle';
   buildLogs: string[] = [];
@@ -32,10 +90,17 @@ export class FolderModeComponent implements OnDestroy {
   folderSelected = false;
 
   get isFormValid(): boolean {
+    const hasValidLinuxTargets =
+      this.form.platform === 'windows' || this.form.linuxTargets.length > 0;
+    const hasIndexIfChecked = !this.folderCheck || this.folderCheck.hasIndexHtml;
+    const nodeOk = !this.electron.isElectron || this.nodeStatus?.installed !== false;
     return !!(
       this.form.appName.trim() &&
       this.form.folderPath.trim() &&
-      this.form.outputPath.trim()
+      this.form.outputPath.trim() &&
+      hasValidLinuxTargets &&
+      hasIndexIfChecked &&
+      nodeOk
     );
   }
 
@@ -63,12 +128,16 @@ export class FolderModeComponent implements OnDestroy {
     if (path) {
       this.form.folderPath = path;
       this.folderSelected = true;
+      this.folderCheck = await this.electron.inspectFolder(path);
     }
   }
 
   async browseOutputFolder() {
     const path = await this.electron.selectFolder();
-    if (path) this.form.outputPath = path;
+    if (path) {
+      this.form.outputPath = path;
+      localStorage.setItem(LAST_OUTPUT_KEY, path);
+    }
   }
 
   async browseIcon() {
@@ -95,7 +164,8 @@ export class FolderModeComponent implements OnDestroy {
 
     if (this.electron.isElectron) {
 
-      // Step 1 — Setup listener FIRST
+      // Step 1 — Reset any stale listener and register FIRST
+      window.densho.offBuildLog();
       window.densho.onBuildLog((msg: string) => {
         this.zone.run(() => {  // ← forces Angular to detect changes
           this.buildLogs = [...this.buildLogs, msg];
@@ -114,11 +184,11 @@ export class FolderModeComponent implements OnDestroy {
         });
       });
 
-      // Step 2 — Then trigger build after short delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
+      // Step 2 — Trigger build
       window.densho.startBuild({
         mode: 'folder',
+        platform: this.form.platform as any,
+        linuxTargets: this.form.linuxTargets,
         appName: this.form.appName,
         folderPath: this.form.folderPath,
         iconPath: this.form.iconPath,
@@ -126,7 +196,7 @@ export class FolderModeComponent implements OnDestroy {
         windowWidth: this.form.windowWidth,
         windowHeight: this.form.windowHeight,
       });
-
+      
     } else {
       const logs = [
         '> Initializing Densho build engine...',
@@ -159,10 +229,27 @@ export class FolderModeComponent implements OnDestroy {
     }
   }
 
+  async cancelBuild() {
+    await this.electron.cancelBuild();
+  }
+
+  async copyLogs() {
+    try {
+      await navigator.clipboard.writeText(this.buildLogs.join('\n'));
+      this.logsCopied = true;
+      setTimeout(() => (this.logsCopied = false), 2000);
+    } catch { }
+  }
+
+  async openLogFile() {
+    await this.electron.openBuildLog();
+  }
+
   resetBuild() {
     this.buildState = 'idle';
     this.buildLogs = [];
     this.folderSelected = false;
+    this.logsCopied = false;
     this.electron.offBuildLog();
   }
 

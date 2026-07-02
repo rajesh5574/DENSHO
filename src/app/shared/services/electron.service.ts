@@ -8,16 +8,33 @@ declare global {
       selectIcon: () => Promise<string | null>;
       openFolder: (path: string) => Promise<void>;
       startBuild: (config: BuildConfig) => Promise<BuildResult>;
+      cancelBuild: () => Promise<{ cancelled: boolean }>;
+      inspectFolder: (folderPath: string) => Promise<FolderInspectionResult>;
+      openBuildLog: () => Promise<{ opened: boolean; path: string }>;
       onBuildLog: (callback: (msg: string) => void) => void;
       offBuildLog: () => void;
+      checkNode: () => Promise<NodeCheckResult>;
       isElectron: boolean;
       openExternal: (url: string) => void;
     };
   }
 }
 
+export interface NodeCheckResult {
+  installed: boolean;
+  version: string | null;
+}
+
+export interface FolderInspectionResult {
+  exists: boolean;
+  hasIndexHtml: boolean;
+  indexPath: string | null;
+}
+
 export interface BuildConfig {
   mode: 'url' | 'folder';
+  platform: 'windows' | 'linux' | 'both';
+  linuxTargets: string[];
   appName: string;
   url?: string;
   folderPath?: string;
@@ -28,7 +45,7 @@ export interface BuildConfig {
 }
 
 export interface BuildResult {
-  success: boolean;
+  started: boolean;
   error?: string;
 }
 
@@ -65,9 +82,33 @@ export class ElectronService {
   async startBuild(config: BuildConfig): Promise<BuildResult> {
     if (!this.isElectron) {
       // Simulate build in browser for dev
-      return { success: true };
+      return { started: true };
     }
     return window.densho.startBuild(config);
+  }
+
+  async cancelBuild(): Promise<{ cancelled: boolean }> {
+    if (!this.isElectron) return { cancelled: true };
+    return window.densho.cancelBuild();
+  }
+
+  async inspectFolder(folderPath: string): Promise<FolderInspectionResult> {
+    if (!this.isElectron) {
+      return { exists: true, hasIndexHtml: true, indexPath: 'index.html' };
+    }
+    return window.densho.inspectFolder(folderPath);
+  }
+
+  async openBuildLog(): Promise<{ opened: boolean; path: string }> {
+    if (!this.isElectron) return { opened: false, path: '' };
+    return window.densho.openBuildLog();
+  }
+
+  async checkNode(): Promise<NodeCheckResult> {
+    if (!this.isElectron) {
+      return { installed: true, version: null };
+    }
+    return window.densho.checkNode();
   }
 
   onBuildLog(callback: (msg: string) => void): void {

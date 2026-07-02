@@ -4,7 +4,7 @@
   <aside class="builder-sidebar">
     <div class="bs-top">
       <a routerLink="/" class="bs-logo">
-        <img src="assets/images/logo-icon.png" alt="Densho" class="bs-logo-img" />
+        <img src="assets/images/logo-icon.webp" alt="Densho" class="bs-logo-img" />
         <div class="bs-logo-text">
           <span class="bs-logo-name">Densho</span>
           <span class="bs-logo-tag">Builder</span>
@@ -57,7 +57,7 @@
         </svg>
         Back to Website
       </a>
-      <div class="bs-version">v1.0.0 beta</div>
+      <div class="bs-version">v1.0.0</div>
     </div>
   </aside>
 
@@ -73,7 +73,7 @@
       <div class="bm-header-row">
         <div>
           <h1 class="bm-title">
-            <span class="bm-title-icon">📂</span>
+            <i class="bm-title-icon fa-solid fa-folder-open"></i>
             Folder Mode
           </h1>
           <p class="bm-subtitle">
@@ -115,13 +115,19 @@
               Browse
             </button>
           </div>
+          <div class="form-hint folder-check-ok" *ngIf="folderCheck?.hasIndexHtml">
+            <i class="fa-solid fa-circle-check"></i> Detected <code>{{ folderCheck?.indexPath }}</code>
+          </div>
+          <div class="form-hint error" *ngIf="folderCheck && !folderCheck.hasIndexHtml">
+            <i class="fa-solid fa-triangle-exclamation"></i> No <code>index.html</code> found in this folder. Please select your compiled output folder (e.g., <code>dist/</code>).
+          </div>
           <div class="form-hint" style="color:#FBD16E;">
-            ⚠️ Select your built output folder (dist/), not the project root folder.
+            <i class="fa-solid fa-triangle-exclamation"></i> Select your built output folder (dist/), not the project root folder.
             Run <code>ng build</code> first, then select the dist folder.
           </div>
           <div class="ds-callout warning"
             style="margin-top:8px; border-radius:10px; padding:12px 16px; background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.2); font-size:12px; color:#FBD16E; display:flex; gap:10px;">
-            <span>⚠️</span>
+            <i class="fa-solid fa-triangle-exclamation" style="margin-top:2px;"></i>
             <span>Your project must be built with <code
                 style="background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:4px;">baseHref: "./"</code> for
               the desktop app to load correctly. For Angular: add <code
@@ -166,6 +172,45 @@
           </div>
         </div>
 
+        <!-- Platform Selector -->
+        <div class="form-group">
+          <label class="form-label">Target Platform <span class="form-required">*</span></label>
+          <div class="platform-grid">
+            <div class="platform-card" *ngFor="let p of platforms" [class.active]="form.platform === p.id"
+              (click)="setPlatform(p.id)">
+              <i class="pc-icon" [ngClass]="p.icon"></i>
+              <div class="pc-body">
+                <div class="pc-label">{{ p.label }}</div>
+                <div class="pc-desc">{{ p.desc }}</div>
+              </div>
+              <div class="pc-tag">{{ p.tag }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Linux format selector — show only when linux or both selected -->
+        <div class="form-group" *ngIf="form.platform === 'linux' || form.platform === 'both'">
+          <label class="form-label">Linux Formats</label>
+          <div class="linux-formats">
+            <div class="lf-item" *ngFor="let f of linuxFormats" [class.active]="form.linuxTargets.includes(f.id)"
+              (click)="toggleLinuxTarget(f.id)">
+              <div class="lf-check">
+                <svg *ngIf="form.linuxTargets.includes(f.id)" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <div class="lf-body">
+                <div class="lf-label">{{ f.label }}</div>
+                <div class="lf-desc">{{ f.desc }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-hint" style="color:#FBD16E; margin-top:4px;">
+            <i class="fa-solid fa-circle-info"></i> Building Linux targets on Windows may require WSL or a Linux build host.
+          </div>
+        </div>
+
         <!-- Window size -->
         <div class="form-group">
           <label class="form-label">Window Size <span class="form-optional">optional</span></label>
@@ -201,7 +246,7 @@
 
       <!-- Console -->
       <div class="bm-console-panel" *ngIf="buildState !== 'idle'">
-        <div class="build-console" *ngIf="buildState === 'building'">
+        <div class="build-console" *ngIf="buildState === 'building' || buildState === 'error'">
           <div class="build-console-header">
             <div class="bch-dots">
               <span class="bch-dot red"></span>
@@ -209,18 +254,38 @@
               <span class="bch-dot green"></span>
             </div>
             <span class="bch-title">Build Console</span>
-            <span class="bch-status building">
+            <span class="bch-status building" *ngIf="buildState === 'building'">
               <span class="bch-spinner"></span>
               Building...
             </span>
+            <span class="bch-status error" *ngIf="buildState === 'error'">
+              ✗ Failed
+            </span>
           </div>
           <div class="build-console-body">
-            <div class="bcl-line" *ngFor="let log of buildLogs" [class.success-line]="log.includes('✓')">
+            <div class="bcl-line" *ngFor="let log of buildLogs"
+              [class.success-line]="log.includes('✓')"
+              [class.error-line]="log.includes('✗')">
               <span class="bcl-prompt">$</span>
               <span class="bcl-text">{{ log }}</span>
             </div>
             <div class="bcl-cursor" *ngIf="buildState === 'building'">▋</div>
           </div>
+        </div>
+        <div class="bsu-actions" *ngIf="buildState === 'building'">
+          <button class="bsu-btn-ghost bsu-btn-cancel" (click)="cancelBuild()">
+            <i class="fa-solid fa-stop"></i> Cancel Build
+          </button>
+        </div>
+        <div class="bsu-actions" *ngIf="buildState === 'error'">
+          <button class="bsu-btn-ghost" (click)="copyLogs()">
+            <i class="fa-solid" [ngClass]="logsCopied ? 'fa-check' : 'fa-copy'"></i>
+            {{ logsCopied ? 'Copied!' : 'Copy Log' }}
+          </button>
+          <button class="bsu-btn-ghost" (click)="openLogFile()">
+            <i class="fa-solid fa-file-lines"></i> Open Log File
+          </button>
+          <button class="bsu-btn-primary" (click)="resetBuild()">Try Again</button>
         </div>
 
         <div class="build-success" *ngIf="buildState === 'success'">
@@ -232,18 +297,22 @@
           </div>
           <h3 class="bsu-title">Build Complete!</h3>
           <p class="bsu-desc">
-            <strong>{{ form.appName }}.exe</strong> has been built
-            from your local folder and saved to your output path.
+            <strong>{{ form.appName }}</strong> has been built successfully.
+            <span *ngIf="form.platform === 'windows'">Windows .exe saved to your output folder.</span>
+            <span *ngIf="form.platform === 'linux'">Linux packages ({{ form.linuxTargets.join(', ') }}) saved to your
+              output folder.</span>
+            <span *ngIf="form.platform === 'both'">Windows .exe and Linux packages saved to your output folder.</span>
           </p>
           <div class="bsu-path">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
             </svg>
-            {{ form.outputPath }}\{{ form.appName }}.exe
+            <ng-container *ngIf="form.platform === 'windows'">{{ form.outputPath }}\{{ form.appName }}.exe</ng-container>
+            <ng-container *ngIf="form.platform !== 'windows'">{{ form.outputPath }}</ng-container>
           </div>
           <div class="bsu-actions">
-            <button class="bsu-btn-primary">Open Output Folder</button>
+            <button class="bsu-btn-primary" (click)="openOutputFolder()">Open Output Folder</button>
             <button class="bsu-btn-ghost" (click)="resetBuild()">Build Another App</button>
           </div>
           <div class="build-console bsu-log">

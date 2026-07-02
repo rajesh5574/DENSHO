@@ -11,7 +11,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "electron:dev": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && electron .\"",
-    "electron:build": "npm run convert-images && rmdir /s /q dist-electron 2>nul & rmdir /s /q src\\assets\\downloads 2>nul & ng build --configuration production && electron-builder --win --x64 && mkdir src\\assets\\downloads && copy \"dist-electron\\Densho Setup 1.0.0.exe\" \"src\\assets\\downloads\\DenshoSetup.exe\"",
+    "electron:build": "npm run convert-images && cmd /c \"if exist dist-electron rmdir /s /q dist-electron\" && cmd /c \"if exist src\\assets\\downloads rmdir /s /q src\\assets\\downloads\" && ng build --configuration production && electron-builder --win --x64 && cmd /c \"if not exist src\\assets\\downloads mkdir src\\assets\\downloads\" && copy \"dist-electron\\Densho Setup 1.0.0.exe\" \"src\\assets\\downloads\\DenshoSetup.exe\"",
     "electron:build:dir": "ng build --configuration production && electron-builder --win --x64 --dir",
     "convert-images": "node scripts/convert-installer-images.js"
   },
@@ -25,6 +25,7 @@
     "@angular/platform-browser": "^17.0.0",
     "@angular/platform-browser-dynamic": "^17.0.0",
     "@angular/router": "^17.0.0",
+    "@fortawesome/fontawesome-free": "^7.3.1",
     "bootstrap": "^5.3.0",
     "bootstrap-icons": "^1.13.1",
     "rxjs": "~7.8.0",

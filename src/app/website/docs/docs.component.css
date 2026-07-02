@@ -35,13 +35,79 @@
   50%       { transform: translate(20px,-16px); }
 }
 
+.docs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.75fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 992px) {
+  .docs-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.docs-hero-badge {
+  background: rgba(45, 212, 191, 0.12) !important;
+  color: var(--teal-bright) !important;
+  border-color: rgba(45, 212, 191, 0.25) !important;
+  align-self: flex-start;
+}
+
 .docs-hero-inner {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 680px;
+}
+
+.docs-hero-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dhc-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal-bright);
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.14);
+}
+
+.dhc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(204, 251, 241, 0.62);
+}
+
+.dhc-row strong {
+  color: #F0FDFB;
+  font-weight: 600;
+  text-align: right;
+}
+
+.dhc-row code {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: rgba(45, 212, 191, 0.16);
+  color: var(--teal-bright);
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 .docs-hero-h1 {
@@ -76,6 +142,9 @@
 }
 
 .dhc {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 12px;
   font-weight: 500;
   padding: 6px 14px;
@@ -85,6 +154,11 @@
   border: 1px solid rgba(45,212,191,0.18);
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
+}
+
+.dhc i {
+  font-size: 11px;
+  color: var(--teal-bright);
 }
 
 .dhc:hover {
@@ -112,8 +186,8 @@
 
 .docs-layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 48px;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 64px);
   align-items: start;
 }
 
@@ -176,7 +250,13 @@
   font-weight: 600;
 }
 
-.sl-icon { font-size: 14px; }
+.sl-icon {
+  font-size: 13px;
+  width: 16px;
+  text-align: center;
+  color: var(--teal-core);
+  flex-shrink: 0;
+}
 
 .sidebar-cta {
   border-top: 1px solid var(--border);
@@ -220,7 +300,18 @@
   margin-bottom: 28px;
 }
 
-.ds-icon { font-size: 32px; flex-shrink: 0; line-height: 1; }
+.ds-icon {
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--teal-soft);
+  color: var(--teal-core);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
 .ds-title {
   font-size: 24px;
@@ -326,7 +417,7 @@
 }
 
 .ds-callout strong { font-weight: 700; }
-.dc-icon { font-size: 18px; flex-shrink: 0; }
+.dc-icon { font-size: 17px; flex-shrink: 0; margin-top: 2px; }
 
 .ds-callout.success {
   background: var(--teal-soft);
@@ -350,17 +441,18 @@
 .config-table {
   border: 1px solid var(--border);
   border-radius: 16px;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .ct-row {
   display: grid;
-  grid-template-columns: 140px 100px 1fr;
+  grid-template-columns: 150px 110px minmax(220px, 1fr);
   padding: 13px 20px;
   border-bottom: 1px solid var(--border-soft);
   gap: 16px;
   font-size: 13.5px;
   transition: background 0.2s;
+  min-width: 520px;
 }
 
 .ct-row:last-child { border-bottom: none; }
@@ -437,7 +529,8 @@
   margin-bottom: 18px;
 }
 
-.pc-icon { font-size: 20px; }
+.pc-icon { font-size: 18px; color: var(--teal-core); }
+.cons-card .pc-icon { color: #D97706; }
 
 .pc-header h4 {
   font-size: 16px;
@@ -493,7 +586,18 @@
 .limit-item:last-child { border-bottom: none; }
 .limit-item:hover { background: var(--pearl-mid); }
 
-.limit-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.limit-icon {
+  font-size: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: var(--teal-core);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
 .limit-body h4 {
   font-size: 15px;

@@ -3,11 +3,23 @@ const path = require('path');
 const { spawn } = require('child_process');
 const fs = require('fs');
 
-// Keep reference to window
+// Keep reference to window and active build process
 let mainWindow;
+let activeBuildProcess = null;
+let buildCancelled = false;
 
 // Detect if running in dev or production
 const isDev = !app.isPackaged;
+
+function resolveAppIcon() {
+    const candidates = [
+        path.join(__dirname, '../src/assets/images/logo-icon.ico'),
+        path.join(process.resourcesPath, 'app', 'dist', 'densho', 'browser', 'assets', 'images', 'logo-icon.ico'),
+        path.join(process.resourcesPath, 'dist', 'densho', 'browser', 'assets', 'images', 'logo-icon.ico'),
+        path.join(__dirname, '..', 'dist', 'densho', 'browser', 'assets', 'images', 'logo-icon.ico'),
+    ];
+    return candidates.find((p) => fs.existsSync(p));
+}
 
 function createWindow() {
     mainWindow = new BrowserWindow({
@@ -16,7 +28,7 @@ function createWindow() {
         minWidth: 900,
         minHeight: 600,
         title: 'Densho Builder',
-        icon: path.join(__dirname, '../src/assets/images/logo-icon.ico'),
+        icon: resolveAppIcon(),
         webPreferences: {
             nodeIntegration: false,
             contextIsolation: true,
@@ -38,8 +50,6 @@ function createWindow() {
     if (isDev) {
         mainWindow.loadURL('http://localhost:4200/builder');
     } else {
-        const fs = require('fs');
-
         const possiblePaths = [
             path.join(process.resourcesPath, 'app', 'dist', 'densho', 'browser', 'index.html'),
             path.join(process.resourcesPath, 'dist', 'densho', 'browser', 'index.html'),
@@ -171,17 +181,85 @@ ipcMain.handle('check-node', async () => {
     }
 });
 
+// Pre-flight check for index.html inside selected project folder
+ipcMain.handle('inspect-folder', async (_event, targetFolder) => {
+    try {
+        if (!targetFolder || !fs.existsSync(targetFolder)) {
+            return { exists: false, hasIndexHtml: false, indexPath: null };
+        }
+        const candidates = [
+            path.join(targetFolder, 'index.html'),
+            path.join(targetFolder, 'dist', 'browser', 'index.html'),
+            path.join(targetFolder, 'dist', 'index.html'),
+            path.join(targetFolder, 'browser', 'index.html'),
+            path.join(targetFolder, 'build', 'index.html'),
+            path.join(targetFolder, 'public', 'index.html'),
+            path.join(targetFolder, 'out', 'index.html'),
+        ];
+        let found = candidates.find((p) => fs.existsSync(p)) || findIndexHtml(targetFolder);
+        return {
+            exists: true,
+            hasIndexHtml: !!found,
+            indexPath: found ? path.relative(targetFolder, found) : null,
+        };
+    } catch {
+        return { exists: false, hasIndexHtml: false, indexPath: null };
+    }
+});
+
+// Open build log file
+ipcMain.handle('open-build-log', async () => {
+    const logFile = path.join(app.getPath('userData'), 'build-log.txt');
+    if (fs.existsSync(logFile)) {
+        await shell.openPath(logFile);
+        return { opened: true, path: logFile };
+    }
+    return { opened: false, path: logFile };
+});
+
+// Cancel active build process
+ipcMain.handle('cancel-build', async () => {
+    buildCancelled = true;
+    if (activeBuildProcess && activeBuildProcess.pid) {
+        const pid = activeBuildProcess.pid;
+        try {
+            if (process.platform === 'win32') {
+                spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
+            } else {
+                activeBuildProcess.kill('SIGTERM');
+            }
+        } catch { }
+        return { cancelled: true };
+    }
+    return { cancelled: false };
+});
+
 // ── MAIN BUILD ENGINE ──
 ipcMain.handle('start-build', async (event, config) => {
-    // Small delay gives Angular time to set up log listener
-    setTimeout(() => runBuild(config), 1000);
+    if (activeBuildProcess) {
+        return { started: false, error: 'A build is already running.' };
+    }
+    buildCancelled = false;
+    setImmediate(() => runBuild(config));
     return { started: true };
 });
+
+function patchBaseHref(htmlFile) {
+    let html = fs.readFileSync(htmlFile, 'utf8');
+    if (/<base\s+href=(["'])[^"']*\1\s*\/?>/i.test(html)) {
+        html = html.replace(/<base\s+href=(["'])[^"']*\1\s*\/?>/i, '<base href="./">');
+    } else if (/<head(\s[^>]*)?>/i.test(html)) {
+        html = html.replace(/<head(\s[^>]*)?>/i, (match) => `${match}\n  <base href="./">`);
+    }
+    fs.writeFileSync(htmlFile, html);
+}
 
 async function runBuild(config) {
     const {
         mode, appName, url, folderPath,
         iconPath, outputPath, windowWidth, windowHeight,
+        platform = 'windows',
+        linuxTargets = ['AppImage', 'deb', 'rpm'],
     } = config;
 
     const logFile = path.join(app.getPath('userData'), 'build-log.txt');
@@ -189,43 +267,56 @@ async function runBuild(config) {
 
     const sendLog = (msg) => {
         if (mainWindow && !mainWindow.isDestroyed()) {
-            mainWindow.webContents.send('build-log', msg); // must match
+            mainWindow.webContents.send('build-log', msg);
         }
         fs.appendFileSync(logFile, msg + '\n');
     };
 
-    // Create two separate directories
-    // buildDir  → electron project (main.js, package.json)
-    // appDir    → user's project files (copied here, clean)
     const timestamp = Date.now();
     const buildDir = path.join(app.getPath('temp'), `densho-build-${timestamp}`);
-    const appDir = path.join(buildDir, 'app');
 
     try {
         sendLog('> Initializing Densho build engine...');
         fs.mkdirSync(buildDir, { recursive: true });
-        fs.mkdirSync(appDir, { recursive: true });
 
-        const safeName = appName.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+        const safeName = (appName || 'densho-app')
+            .toLowerCase()
+            .replace(/[^a-z0-9-]/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '') || 'densho-app';
         sendLog(`> App name: "${appName}"`);
+
+        const parsedWidth = Number(windowWidth) || 1280;
+        const parsedHeight = Number(windowHeight) || 800;
+
+        // Validate Linux targets when Linux build is requested
+        const effectiveLinuxTargets = Array.isArray(linuxTargets) && linuxTargets.length > 0
+            ? linuxTargets
+            : [];
+        if ((platform === 'linux' || platform === 'both') && effectiveLinuxTargets.length === 0) {
+            throw new Error('Select at least one Linux format (AppImage, deb, or rpm).');
+        }
 
         // ── Generate main.js ──
         let mainContent = '';
 
         if (mode === 'url') {
+            if (!/^https?:\/\//i.test(url || '')) {
+                throw new Error('Invalid URL — must start with http:// or https://');
+            }
             sendLog(`> Mode: URL → ${url}`);
             mainContent = `
 const { app, BrowserWindow } = require('electron');
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: ${windowWidth || 1280},
-    height: ${windowHeight || 800},
-    title: '${appName}',
+    width: ${parsedWidth},
+    height: ${parsedHeight},
+    title: ${JSON.stringify(appName)},
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
-      webSecurity: false
+      webSecurity: true
     }
   });
 
@@ -233,7 +324,7 @@ function createWindow() {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
   );
 
-  win.loadURL('${url}');
+  win.loadURL(${JSON.stringify(url)});
   win.setMenuBarVisibility(false);
 }
 
@@ -241,10 +332,12 @@ app.whenReady().then(createWindow);
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });`.trim();
-
         }
 
         if (mode === 'folder') {
+            if (!folderPath || !fs.existsSync(folderPath)) {
+                throw new Error('Selected project folder does not exist.');
+            }
             sendLog(`> Mode: Folder → ${folderPath}`);
             sendLog('> Copying project files (excluding node_modules)...');
 
@@ -265,7 +358,6 @@ app.on('window-all-closed', () => {
                     path.join(buildDir, 'out', 'index.html'),
                 ];
 
-                // Search recursively for index.html
                 for (const loc of distLocations) {
                     if (fs.existsSync(loc)) {
                         indexHtml = loc;
@@ -294,44 +386,17 @@ app.on('window-all-closed', () => {
             const appRootDir = path.dirname(indexHtml);
             sendLog(`> App root: ${appRootDir}`);
 
-            // Patch base href
-            let html = fs.readFileSync(indexHtml, 'utf8');
-            html = html.replace(/<base href="[^"]*">/g, '<base href="./">');
-            if (!html.includes('<base href')) {
-                html = html.replace('<head>', '<head>\n  <base href="./">');
-            }
-            fs.writeFileSync(indexHtml, html);
+            // Patch base href once on the detected index.html
+            patchBaseHref(indexHtml);
             sendLog('> ✓ Patched index.html base href');
 
-            // Generate relative path from buildDir to appRootDir
+            // Generate relative path segments from buildDir to index.html
             const relativeAppPath = path.relative(buildDir, appRootDir);
-            sendLog(`> Relative app path: ${relativeAppPath}`);
+            sendLog(`> Relative app path: ${relativeAppPath || '.'}`);
 
-            // Patch index.html base href
-            const indexPath = path.join(buildDir, 'index.html');
-            if (fs.existsSync(indexPath)) {
-                let html = fs.readFileSync(indexPath, 'utf8');
-                html = html.replace(/<base href="[^"]*">/g, '<base href="./">');
-                if (!html.includes('<base href')) {
-                    html = html.replace('<head>', '<head>\n  <base href="./">');
-                }
-                fs.writeFileSync(indexPath, html);
-                sendLog('> ✓ Patched index.html base href');
-            }
-
-            // Remove user's package.json to prevent electron-builder confusion
-            const userPkg = path.join(appDir, 'package.json');
-            if (fs.existsSync(userPkg)) {
-                fs.unlinkSync(userPkg);
-                sendLog('> ✓ Cleaned user package.json');
-            }
-
-            // Also remove user's node_modules if exists
-            const userModules = path.join(appDir, 'node_modules');
-            if (fs.existsSync(userModules)) {
-                fs.rmSync(userModules, { recursive: true, force: true });
-                sendLog('> ✓ Cleaned user node_modules');
-            }
+            const loadFileArgs = relativeAppPath
+                ? `path.join(__dirname, ${JSON.stringify(relativeAppPath)}, 'index.html')`
+                : `path.join(__dirname, 'index.html')`;
 
             mainContent = `
 const { app, BrowserWindow } = require('electron');
@@ -339,9 +404,9 @@ const path = require('path');
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: ${windowWidth || 1280},
-    height: ${windowHeight || 800},
-    title: '${appName}',
+    width: ${parsedWidth},
+    height: ${parsedHeight},
+    title: ${JSON.stringify(appName)},
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -350,25 +415,28 @@ function createWindow() {
   });
 
   win.setMenuBarVisibility(false);
-  win.loadFile(path.join(__dirname, '${relativeAppPath.replace(/\\/g, '\\\\')}', 'index.html'));
+  win.loadFile(${loadFileArgs});
 }
 
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });`.trim();
+        }
 
+        if (!mainContent) {
+            throw new Error(`Unsupported build mode: ${mode}`);
         }
 
         fs.writeFileSync(path.join(buildDir, 'main.js'), mainContent);
         sendLog('> ✓ main.js generated');
 
         // ── Handle icon ──
-        let iconDest = undefined;
+        let iconFileName = undefined;
         if (iconPath && fs.existsSync(iconPath)) {
             const iconExt = path.extname(iconPath).toLowerCase();
-            iconDest = path.join(buildDir, `icon${iconExt}`);
-            fs.copyFileSync(iconPath, iconDest);
+            iconFileName = `icon${iconExt}`;
+            fs.copyFileSync(iconPath, path.join(buildDir, iconFileName));
             sendLog(`> ✓ Icon: ${path.basename(iconPath)}`);
         } else {
             sendLog('> Using default icon');
@@ -388,27 +456,34 @@ app.on('window-all-closed', () => {
             build: {
                 appId: `com.denshoapp.${safeName}`,
                 productName: appName,
-                directories: {
-                    output: outputPath,
-                },
-                files: [           // ← change HERE inside main.js runBuild function
+                directories: { output: outputPath },
+                files: [
                     'main.js',
                     '**/*',
                     '!node_modules/**',
                     '!package.json',
                     '!package-lock.json',
-                    iconDest ? path.basename(iconDest) : null,
+                    iconFileName || null,
                 ].filter(Boolean),
                 asar: false,
+
+                // Windows config
                 win: {
                     target: 'nsis',
-                    icon: iconDest || undefined,
+                    ...(iconFileName ? { icon: iconFileName } : {}),
                 },
                 nsis: {
                     oneClick: false,
                     allowToChangeInstallationDirectory: true,
                     createDesktopShortcut: true,
                     createStartMenuShortcut: true,
+                },
+
+                // Linux config
+                linux: {
+                    target: effectiveLinuxTargets.map((t) => ({ target: t, arch: ['x64'] })),
+                    category: 'Utility',
+                    ...(iconFileName ? { icon: iconFileName } : {}),
                 },
             },
         };
@@ -419,29 +494,64 @@ app.on('window-all-closed', () => {
         );
         sendLog('> ✓ package.json generated');
 
-        sendLog(`> Window: ${windowWidth}x${windowHeight}`);
-        sendLog('> Installing Electron dependencies...');
+        sendLog(`> Window: ${parsedWidth}x${parsedHeight}`);
+        sendLog('> Installing Electron dependencies (using local npm cache)...');
 
-        await runCommand('npm', ['install'], buildDir, sendLog);
+        const npmCacheDir = path.join(app.getPath('userData'), 'npm-cache');
+        fs.mkdirSync(npmCacheDir, { recursive: true });
+        await runCommand(
+            'npm',
+            ['install', '--prefer-offline', '--no-audit', '--no-fund', '--cache', npmCacheDir],
+            buildDir,
+            sendLog
+        );
+        if (buildCancelled) {
+            throw new Error('Build cancelled by user.');
+        }
         sendLog('> ✓ Dependencies installed');
 
         sendLog('> Running electron-builder...');
-        sendLog('> Packaging for Windows x64...');
 
-        await runCommand(
-            'npx', ['electron-builder', '--win', '--x64'],
-            buildDir, sendLog
-        );
+        // Build command based on platform
+        const buildArgs = ['electron-builder'];
+
+        if (platform === 'windows') {
+            buildArgs.push('--win', '--x64');
+            sendLog('> Building for Windows x64...');
+        } else if (platform === 'linux') {
+            buildArgs.push('--linux', '--x64');
+            sendLog(`> Building for Linux (${effectiveLinuxTargets.join(', ')})...`);
+        } else if (platform === 'both') {
+            buildArgs.push('--win', '--linux', '--x64');
+            sendLog('> Building for Windows + Linux...');
+        }
+
+        await runCommand('npx', buildArgs, buildDir, sendLog);
+        if (buildCancelled) {
+            throw new Error('Build cancelled by user.');
+        }
 
         sendLog('> ✓ Build complete!');
-        sendLog(`> Your app is saved to: ${outputPath}`);
 
-        // Cleanup
-        try { fs.rmSync(buildDir, { recursive: true, force: true }); } catch { }
+        if (platform === 'windows' || platform === 'both') {
+            sendLog(`> Windows app saved to: ${outputPath}`);
+        }
+        if (platform === 'linux' || platform === 'both') {
+            sendLog(`> Linux packages saved to: ${outputPath}`);
+            sendLog(`> Formats: ${effectiveLinuxTargets.join(', ')}`);
+        }
 
     } catch (err) {
-        sendLog(`> ✗ Build failed: ${err.message}`);
-        sendLog(`> Log: ${logFile}`);
+        if (buildCancelled) {
+            sendLog('> ✗ Build failed: Cancelled by user.');
+        } else {
+            sendLog(`> ✗ Build failed: ${err.message}`);
+            sendLog(`> Log: ${logFile}`);
+        }
+    } finally {
+        activeBuildProcess = null;
+        buildCancelled = false;
+        try { fs.rmSync(buildDir, { recursive: true, force: true }); } catch { }
     }
 }
 
@@ -487,6 +597,7 @@ function runCommand(cmd, args, cwd, sendLog) {
             shell: true,
             stdio: ['ignore', 'pipe', 'pipe'],
         });
+        activeBuildProcess = proc;
 
         proc.stdout.on('data', (data) => {
             const lines = data.toString().split('\n').filter(Boolean);
@@ -507,10 +618,15 @@ function runCommand(cmd, args, cwd, sendLog) {
         });
 
         proc.on('close', (code) => {
-            if (code === 0) resolve(null);
+            if (activeBuildProcess === proc) activeBuildProcess = null;
+            if (buildCancelled) reject(new Error('Cancelled by user'));
+            else if (code === 0) resolve(null);
             else reject(new Error(`Process exited with code ${code}`));
         });
 
-        proc.on('error', reject);
+        proc.on('error', (err) => {
+            if (activeBuildProcess === proc) activeBuildProcess = null;
+            reject(err);
+        });
     });
 }

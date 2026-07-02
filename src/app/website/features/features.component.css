@@ -23,10 +23,10 @@
 /* ══ HERO ══ */
 .feat-hero {
   background: var(--cream-base);
-  min-height: 100vh;
+  min-height: clamp(560px, calc(100vh - 66px), 800px);
   display: flex;
   align-items: center;
-  padding: 120px 0 80px;
+  padding: clamp(64px, 7vw, 100px) 0;
   position: relative;
   overflow: hidden;
 }
@@ -74,8 +74,8 @@
 
 .feat-hero-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(36px, 5vw, 72px);
   align-items: center;
   position: relative;
   z-index: 2;
@@ -212,8 +212,8 @@
 
 .feat-int-wrap {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 32px;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 3vw, 48px);
   align-items: start;
 }
 
@@ -405,21 +405,22 @@
 .feat-compare { background: var(--cream-base); }
 
 .compare-wrap {
-  max-width: 660px;
+  max-width: 920px;
   margin: 0 auto;
   background: #fff;
   border: 1px solid var(--cream-border);
   border-radius: 22px;
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: 0 8px 40px rgba(13,148,136,0.07);
 }
 
 .compare-head {
   display: grid;
-  grid-template-columns: 1fr 130px 130px;
+  grid-template-columns: minmax(180px, 1fr) 150px 150px;
   padding: 16px 28px;
   background: var(--cream-mid);
   border-bottom: 1px solid var(--cream-border);
+  min-width: 480px;
 }
 
 .ch-label {
@@ -454,11 +455,12 @@
 
 .compare-row {
   display: grid;
-  grid-template-columns: 1fr 130px 130px;
-  padding: 13px 28px;
+  grid-template-columns: minmax(180px, 1fr) 150px 150px;
+  padding: 14px 28px;
   border-bottom: 1px solid rgba(180,140,60,0.06);
   transition: background 0.2s;
   animation: rowIn 0.4s ease both;
+  min-width: 480px;
 }
 
 .compare-row:last-child { border-bottom: none; }
