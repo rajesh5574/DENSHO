@@ -382,7 +382,11 @@ app.on('window-all-closed', () => {
             version: '1.0.0',
             description: `${appName} built with Densho`,
             main: 'main.js',
-            author: 'Densho User',
+            homepage: 'https://densho.app',
+            author: {
+                name: 'Densho User',
+                email: 'user@densho.app',
+            },
             devDependencies: {
                 electron: '28.3.3',
                 'electron-builder': '24.13.3',
@@ -414,10 +418,17 @@ app.on('window-all-closed', () => {
                 },
 
                 // Linux config
+
                 linux: {
-                    target: linuxTargets.map(t => ({ target: t, arch: ['x64'] })),
+                    target: linuxTargets
+                        .filter(t => t !== 'AppImage')
+                        .map(t => ({ target: t, arch: ['x64'] })),
                     category: 'Utility',
                     icon: iconDest || undefined,
+                    maintainer: 'Densho User <user@densho.app>',
+                    vendor: 'Densho',
+                    synopsis: `${appName} — built with Densho`,
+                    description: `${appName} desktop application built with Densho`,
                 },
             },
         };
