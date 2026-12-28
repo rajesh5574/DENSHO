@@ -410,6 +410,9 @@ function generatePackageJson({ safeName, appName, outputPath, iconFiles, linuxTa
                 synopsis: `${appName} — desktop application`,
                 description: `${appName} desktop application packaged with Densho`,
             },
+            rpm: {
+                fpm: ['--rpm-compression', 'gzip'],
+            },
         },
     };
 }

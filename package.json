@@ -4,6 +4,7 @@
   "description": "Convert any web app to native Windows and Linux desktop apps",
   "main": "electron/main.js",
   "homepage": "https://densho.app",
+  "license": "MIT",
   "author": {
     "name": "Rajesh R",
     "email": "noreply@densho.app"
@@ -75,11 +76,17 @@
         "rpm"
       ],
       "category": "Development",
-      "icon": "src/assets/images/logo-icon.png",
+      "icon": "src/assets/images/linux-icon.png",
       "maintainer": "Rajesh R <noreply@densho.app>",
       "vendor": "Densho",
       "synopsis": "Package web applications as native desktop software",
       "description": "Densho packages live URLs or compiled web projects into installable Windows and Linux desktop executables."
+    },
+    "rpm": {
+      "fpm": [
+        "--rpm-compression",
+        "gzip"
+      ]
     },
     "nsis": {
       "oneClick": false,

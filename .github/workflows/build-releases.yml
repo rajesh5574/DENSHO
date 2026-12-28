@@ -20,7 +20,7 @@ jobs:
           - runner: windows-latest
             os-label: Windows x64
             build-cmd: npx electron-builder --win nsis portable --x64 --publish never
-          - runner: ubuntu-latest
+          - runner: ubuntu-22.04
             os-label: Linux x64
             build-cmd: npx electron-builder --linux AppImage deb rpm --x64 --publish never
 
