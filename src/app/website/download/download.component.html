@@ -17,7 +17,7 @@
 
         <span class="badge-densho dl-release-badge reveal">
           <span class="dl-badge-dot"></span>
-          Release v1.0.0 · Windows x64
+          Release v1.0.0 · Windows &amp; Linux
         </span>
 
         <h1 class="dl-hero-h1 reveal delay-1">
@@ -26,10 +26,48 @@
         </h1>
 
         <p class="dl-hero-sub reveal delay-2">
-          A local desktop packager for engineering teams and agencies.
-          Install once on Windows and produce unlimited white-label
-          desktop applications under your own brand.
+          Choose your operating system below and download the right installer
+          for your machine—free for commercial use, no account required.
         </p>
+
+        <!-- OS Selector -->
+        <div class="dl-os-switch reveal delay-2" role="tablist" aria-label="Select operating system">
+          <button
+            type="button"
+            class="dl-os-tab"
+            [class.active]="selectedOs === 'windows'"
+            (click)="selectOs('windows')"
+            role="tab"
+            [attr.aria-selected]="selectedOs === 'windows'">
+            <i class="fa-brands fa-windows"></i>
+            <span>Windows</span>
+            <small>.exe</small>
+          </button>
+          <button
+            type="button"
+            class="dl-os-tab"
+            [class.active]="selectedOs === 'linux'"
+            (click)="selectOs('linux')"
+            role="tab"
+            [attr.aria-selected]="selectedOs === 'linux'">
+            <i class="fa-brands fa-linux"></i>
+            <span>Linux</span>
+            <small>AppImage · .deb · .rpm</small>
+          </button>
+        </div>
+
+        <!-- Linux format picker -->
+        <div class="dl-format-grid" *ngIf="selectedOs === 'linux'">
+          <button
+            type="button"
+            class="dl-format-pill"
+            *ngFor="let f of linuxFormats"
+            [class.active]="selectedLinuxFormat === f.id"
+            (click)="selectLinuxFormat(f.id)">
+            <strong>{{ f.label }}</strong>
+            <span>{{ f.distro }}</span>
+          </button>
+        </div>
 
         <!-- Main download button -->
         <div class="dl-btn-wrap reveal delay-3">
@@ -41,33 +79,28 @@
 
             <span class="dl-btn-idle" *ngIf="!downloading && !downloaded">
               <span class="dl-btn-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
+                <i class="fa-brands" [ngClass]="selectedOs === 'windows' ? 'fa-windows' : 'fa-linux'"></i>
               </span>
-              Download for Windows
-              <span class="dl-btn-size">~120 MB</span>
+              {{ activeButtonLabel }}
+              <span class="dl-btn-size">{{ activeSize }}</span>
             </span>
 
             <span class="dl-btn-loading" *ngIf="downloading">
               <span class="dl-spinner"></span>
-              Preparing installer...
+              Preparing download...
             </span>
 
             <span class="dl-btn-done" *ngIf="downloaded">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              Download started
+              <i class="fa-solid fa-check"></i>
+              {{ selectedOs === 'linux' && !activeLinuxFormat.url ? 'Opened GitHub Releases' : 'Download started' }}
             </span>
 
           </button>
+
+          <div class="dl-linux-pending" *ngIf="selectedOs === 'linux' && !activeLinuxFormat.url">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Linux installers are built automatically via GitHub Actions when a new release tag (e.g. <code>v1.1.0</code>) is pushed.</span>
+          </div>
 
           <div class="dl-error-note" *ngIf="downloadError">
             <i class="fa-solid fa-triangle-exclamation"></i>
@@ -75,47 +108,35 @@
           </div>
 
           <div class="dl-sub-note">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-            Free for commercial use · No account required · Windows 10 / 11
+            <i class="fa-solid fa-shield-halved" style="color: var(--teal-bright);"></i>
+            Free for commercial use · Builds Windows (.exe) &amp; Linux (AppImage, .deb, .rpm)
           </div>
+          <a
+            [href]="releasesPage"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dl-sub-note dl-releases-link">
+            <i class="fa-brands fa-github"></i>
+            <span>All releases on GitHub <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px; margin-left:3px;"></i></span>
+          </a>
         </div>
 
         <!-- Trust chips -->
         <div class="dl-chips reveal delay-4">
           <div class="dl-chip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+            <i class="fa-solid fa-check"></i>
             Zero cloud uploads
           </div>
           <div class="dl-chip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+            <i class="fa-solid fa-check"></i>
             White-label builds
           </div>
           <div class="dl-chip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+            <i class="fa-solid fa-check"></i>
             Unlimited projects
           </div>
           <div class="dl-chip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
+            <i class="fa-solid fa-check"></i>
             Windows &amp; Linux outputs
           </div>
         </div>
@@ -136,13 +157,8 @@
           <div class="dl-logo-glow"></div>
         </div>
         <div class="dl-platform-badge">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2"/>
-            <path d="M8 21h8M12 17v4"/>
-          </svg>
-          Windows 10 / 11 · 64-bit Installer
+          <i class="fa-brands" [ngClass]="selectedOs === 'windows' ? 'fa-windows' : 'fa-linux'"></i>
+          {{ activeBadge }}
         </div>
       </div>
 
@@ -156,13 +172,13 @@
   <div class="container-xl">
 
     <div class="section-header reveal">
-      <span class="badge-densho">Onboarding</span>
+      <span class="badge-densho">Onboarding · {{ selectedOs === 'windows' ? 'Windows' : 'Linux (' + activeLinuxFormat.label + ')' }}</span>
       <h2 class="section-h2">Up and running<br>in four steps.</h2>
     </div>
 
     <div class="dl-steps-grid">
       <div class="dl-step-card reveal"
-        *ngFor="let s of steps; let i = index"
+        *ngFor="let s of activeSteps; let i = index"
         [style.transition-delay]="(i * 0.08) + 's'">
         <div class="dlsc-num">{{ s.num }}</div>
         <h3 class="dlsc-title">{{ s.title }}</h3>
@@ -170,7 +186,7 @@
       </div>
     </div>
 
-    <div class="dl-smartscreen-note reveal">
+    <div class="dl-smartscreen-note" *ngIf="selectedOs === 'windows'">
       <i class="dssn-icon fa-solid fa-shield-halved"></i>
       <div class="dssn-body">
         <strong>Windows SmartScreen Advisory</strong>
@@ -179,6 +195,17 @@
           may display a publisher warning on first run. Select <em>"More info"</em>
           followed by <em>"Run anyway"</em> to complete installation. Code-signed
           releases are planned for future updates.
+        </p>
+      </div>
+    </div>
+
+    <div class="dl-smartscreen-note dl-linux-note" *ngIf="selectedOs === 'linux'">
+      <i class="dssn-icon fa-brands fa-linux"></i>
+      <div class="dssn-body">
+        <strong>Quick Install Command ({{ activeLinuxFormat.label }})</strong>
+        <p>
+          Run <code>{{ activeLinuxFormat.installHint }}</code> in your terminal after downloading.
+          When running on Linux, Densho builds Linux apps natively with no Docker required.
         </p>
       </div>
     </div>
@@ -222,7 +249,7 @@
         Ready to ship your next<br>desktop release?
       </h2>
       <p class="dl-fcta-sub">
-        Install once on Windows and build unlimited branded executables—
+        Install once and build unlimited branded Windows &amp; Linux executables—
         locally, reliably, and without external build servers.
       </p>
       <button class="dl-main-btn dl-fcta-btn"
@@ -230,14 +257,14 @@
         [class.done]="downloaded"
         (click)="startDownload()">
         <span *ngIf="!downloading && !downloaded">
-          Download Densho v1.0.0 for Windows
+          {{ activeButtonLabel }}
         </span>
         <span *ngIf="downloading" class="dl-btn-loading">
           <span class="dl-spinner"></span>
-          Preparing installer...
+          Preparing download...
         </span>
         <span *ngIf="downloaded">
-          ✓ Download started
+          ✓ {{ selectedOs === 'linux' && !activeLinuxFormat.url ? 'Opened GitHub Releases' : 'Download started' }}
         </span>
       </button>
       <p class="dl-error-note dl-error-center" *ngIf="downloadError">
@@ -245,7 +272,7 @@
         <span>{{ downloadError }}</span>
       </p>
       <p class="dl-fcta-note">
-        Windows 10 / 11 (x64) · Approx. 90–120 MB · Electron 28 Runtime · Commercial Use Allowed
+        Windows 10 / 11 &amp; Linux x64 · Approx. 85–120 MB · Electron 28 Runtime · Commercial Use Allowed
       </p>
     </div>
   </div>

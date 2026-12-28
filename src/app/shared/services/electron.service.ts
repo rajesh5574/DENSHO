@@ -14,6 +14,7 @@ declare global {
       onBuildLog: (callback: (msg: string) => void) => void;
       offBuildLog: () => void;
       checkNode: () => Promise<NodeCheckResult>;
+      checkBuildEnv: () => Promise<BuildEnvStatus>;
       isElectron: boolean;
       openExternal: (url: string) => void;
     };
@@ -23,6 +24,26 @@ declare global {
 export interface NodeCheckResult {
   installed: boolean;
   version: string | null;
+}
+
+export interface DockerCheckResult {
+  installed: boolean;
+  running: boolean;
+  version: string | null;
+}
+
+export interface WslCheckResult {
+  installed: boolean;
+  distros: string[];
+}
+
+export interface BuildEnvStatus {
+  platform: string;
+  node: NodeCheckResult;
+  docker: DockerCheckResult;
+  wsl: WslCheckResult;
+  linuxEngine: 'native' | 'docker' | 'none';
+  linuxReady: boolean;
 }
 
 export interface FolderInspectionResult {
@@ -109,6 +130,20 @@ export class ElectronService {
       return { installed: true, version: null };
     }
     return window.densho.checkNode();
+  }
+
+  async checkBuildEnv(): Promise<BuildEnvStatus> {
+    if (!this.isElectron) {
+      return {
+        platform: 'browser',
+        node: { installed: true, version: null },
+        docker: { installed: true, running: true, version: null },
+        wsl: { installed: false, distros: [] },
+        linuxEngine: 'docker',
+        linuxReady: true,
+      };
+    }
+    return window.densho.checkBuildEnv();
   }
 
   onBuildLog(callback: (msg: string) => void): void {

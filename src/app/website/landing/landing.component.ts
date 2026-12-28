@@ -29,7 +29,7 @@ export class LandingComponent implements AfterViewInit {
     },
     {
       title: 'Production Installers',
-      desc: 'Output standard Windows NSIS installers (.exe) plus optional Linux packages (AppImage, .deb, .rpm) ready for enterprise distribution and client delivery.',
+      desc: 'Output standard Windows NSIS installers (.exe) and genuine Linux packages (AppImage, .deb, .rpm)—built natively on Linux or automatically through Docker Desktop on Windows.',
       icon: 'fa-brands fa-windows',
     },
     {

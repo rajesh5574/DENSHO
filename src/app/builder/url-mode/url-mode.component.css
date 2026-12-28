@@ -930,11 +930,7 @@
   box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
 }
 
-<<<<<<< HEAD
 .pc-icon { font-size: 20px; width: 26px; text-align: center; color: var(--teal-bright); flex-shrink: 0; }
-=======
-.pc-icon { font-size: 22px; flex-shrink: 0; }
->>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
 
 .pc-body { flex: 1; }
 
@@ -1021,4 +1017,82 @@
 .lf-desc {
   font-size: 11px;
   color: rgba(204,251,241,0.35);
+}
+
+/* ── LINUX ENGINE STATUS CARD ── */
+.linux-engine-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.linux-engine-card.ok {
+  background: rgba(13, 148, 136, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  color: var(--teal-bright);
+}
+
+.linux-engine-card.warn {
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #FBD16E;
+}
+
+.linux-engine-card > i {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.lec-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lec-body strong {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.lec-body span {
+  font-size: 11.5px;
+  opacity: 0.82;
+}
+
+.lec-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.lec-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.lec-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

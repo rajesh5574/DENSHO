@@ -1,9 +1,13 @@
 {
   "name": "densho",
   "version": "1.0.0",
-  "description": "Convert any web app to a native Windows desktop app",
+  "description": "Convert any web app to native Windows and Linux desktop apps",
   "main": "electron/main.js",
-  "author": "Densho",
+  "homepage": "https://densho.app",
+  "author": {
+    "name": "Rajesh R",
+    "email": "noreply@densho.app"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -63,6 +67,19 @@
         "portable"
       ],
       "icon": "src/assets/images/logo-icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Development",
+      "icon": "src/assets/images/logo-icon.png",
+      "maintainer": "Rajesh R <noreply@densho.app>",
+      "vendor": "Densho",
+      "synopsis": "Package web applications as native desktop software",
+      "description": "Densho packages live URLs or compiled web projects into installable Windows and Linux desktop executables."
     },
     "nsis": {
       "oneClick": false,

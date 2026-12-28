@@ -38,4 +38,7 @@ contextBridge.exposeInMainWorld('densho', {
 
   checkNode: () =>
     ipcRenderer.invoke('check-node'),
+
+  checkBuildEnv: () =>
+    ipcRenderer.invoke('check-build-env'),
 });

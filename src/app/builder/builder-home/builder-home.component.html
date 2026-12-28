@@ -82,17 +82,25 @@
       <div class="bm-header-left">
         <h1 class="bm-title">Choose a build mode</h1>
         <p class="bm-subtitle">
-          Select how you want to create your Windows desktop app.
+          Select how you want to create your Windows or Linux desktop app.
         </p>
       </div>
-      <div class="bm-header-right">
+      <div class="bm-header-right" style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
         <div class="bm-status" *ngIf="nodeStatus?.installed !== false">
           <span class="bm-status-dot"></span>
-          {{ nodeStatus?.version ? ('Node ' + nodeStatus?.version + ' · Ready') : 'Ready to build' }}
+          {{ nodeStatus?.version ? ('Node ' + nodeStatus?.version + ' · Ready') : 'Windows Engine Ready' }}
         </div>
         <div class="bm-status bm-status-warn" *ngIf="nodeStatus?.installed === false">
           <i class="fa-solid fa-triangle-exclamation"></i>
           Node.js not detected
+        </div>
+        <div class="bm-status" *ngIf="buildEnv?.linuxReady">
+          <i class="fa-brands fa-linux"></i>
+          {{ buildEnv?.linuxEngine === 'native' ? 'Linux Native Ready' : 'Linux Docker Ready' }}
+        </div>
+        <div class="bm-status bm-status-warn" *ngIf="buildEnv && !buildEnv.linuxReady">
+          <i class="fa-brands fa-linux"></i>
+          Start Docker for Linux builds
         </div>
       </div>
     </div>
@@ -159,7 +167,7 @@
           <rect x="2" y="3" width="20" height="14" rx="2" />
           <path d="M8 21h8M12 17v4" />
         </svg>
-        Windows 10 / 11 · 64-bit output only
+        Windows 10 / 11 &amp; Linux x64 (AppImage, .deb, .rpm)
       </div>
       <div class="bib-sep"></div>
       <div class="bib-item">

@@ -178,11 +178,7 @@
           <div class="platform-grid">
             <div class="platform-card" *ngFor="let p of platforms" [class.active]="form.platform === p.id"
               (click)="setPlatform(p.id)">
-<<<<<<< HEAD
               <i class="pc-icon" [ngClass]="p.icon"></i>
-=======
-              <div class="pc-icon">{{ p.icon }}</div>
->>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
               <div class="pc-body">
                 <div class="pc-label">{{ p.label }}</div>
                 <div class="pc-desc">{{ p.desc }}</div>
@@ -210,12 +206,32 @@
               </div>
             </div>
           </div>
-<<<<<<< HEAD
-          <div class="form-hint" style="color:#FBD16E; margin-top:4px;">
-            <i class="fa-solid fa-circle-info"></i> Building Linux targets on Windows may require WSL or a Linux build host.
+          <div class="linux-engine-card ok" *ngIf="buildEnv?.linuxReady">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="lec-body">
+              <strong *ngIf="buildEnv?.linuxEngine === 'native'">Native Linux build engine ready</strong>
+              <strong *ngIf="buildEnv?.linuxEngine === 'docker'">Docker Linux engine ready ({{ buildEnv?.docker?.version || 'running' }})</strong>
+              <span>Builds genuine AppImage, .deb, and .rpm packages with automatic PNG icon conversion.</span>
+            </div>
+            <button type="button" class="lec-btn" (click)="refreshBuildEnv()" [disabled]="checkingEnv">
+              <i class="fa-solid fa-rotate" [class.fa-spin]="checkingEnv"></i>
+            </button>
           </div>
-=======
->>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
+          <div class="linux-engine-card warn" *ngIf="buildEnv && !buildEnv.linuxReady">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div class="lec-body">
+              <strong *ngIf="buildEnv.docker.installed && !buildEnv.docker.running">Docker Desktop is installed but not running</strong>
+              <strong *ngIf="!buildEnv.docker.installed">Docker Desktop required for Linux builds on Windows</strong>
+              <span *ngIf="buildEnv.docker.installed && !buildEnv.docker.running">Start Docker Desktop, then click Refresh to build AppImage, .deb, and .rpm packages.</span>
+              <span *ngIf="!buildEnv.docker.installed">Install Docker Desktop (free) to compile genuine AppImage, .deb, and .rpm packages directly from Windows.</span>
+            </div>
+            <div class="lec-actions">
+              <button type="button" class="lec-btn" *ngIf="!buildEnv.docker.installed" (click)="openDockerDownload()">Install</button>
+              <button type="button" class="lec-btn" (click)="refreshBuildEnv()" [disabled]="checkingEnv">
+                <i class="fa-solid fa-rotate" [class.fa-spin]="checkingEnv"></i> Refresh
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Window size -->

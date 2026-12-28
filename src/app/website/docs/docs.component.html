@@ -29,6 +29,7 @@
         <div class="dhc-row"><span>Host Platform</span><strong>Windows 10 / 11 (x64)</strong></div>
         <div class="dhc-row"><span>Build Modes</span><strong>URL &amp; Folder</strong></div>
         <div class="dhc-row"><span>Target Outputs</span><strong>NSIS · AppImage · deb · rpm</strong></div>
+        <div class="dhc-row"><span>Linux Engine</span><strong>Native or Docker Desktop</strong></div>
         <div class="dhc-row"><span>Base Href (SPA)</span><strong><code>./</code> required</strong></div>
         <div class="dhc-row"><span>Prerequisite</span><strong>Node.js on PATH</strong></div>
       </div>
@@ -321,7 +322,7 @@
                 <li>Output size is typically 80–150 MB due to bundled Electron runtime</li>
                 <li>URL Mode requires active internet connectivity at runtime</li>
                 <li>Strict CSP or X-Frame-Options headers may block URL rendering</li>
-                <li>Building Linux targets from Windows may require a Linux host or WSL</li>
+                <li>Building Linux targets from Windows requires Docker Desktop (free)</li>
                 <li>Unsigned installers may trigger SmartScreen warnings on first run</li>
                 <li>Auto-update delivery is not bundled automatically in v1.0.0</li>
               </ul>
@@ -364,8 +365,8 @@
             <div class="limit-item">
               <i class="limit-icon fa-solid fa-desktop"></i>
               <div class="limit-body">
-                <h4>Cross-platform packaging hosts</h4>
-                <p>Densho generates Windows NSIS installers (.exe) natively on Windows and supports Linux target configuration (AppImage, .deb, .rpm). Building Linux artifacts cleanly often requires running on Linux or WSL; macOS (.dmg) packaging is not included in v1.0.0.</p>
+                <h4>Cross-platform Linux packaging engine</h4>
+                <p>Densho compiles Windows NSIS installers (.exe) natively on Windows and generates real Linux packages (<strong>AppImage</strong>, <strong>.deb</strong>, and <strong>.rpm</strong>) automatically—running natively on Linux, or via <strong>Docker Desktop</strong> (<code>electronuserland/builder:base</code>) on Windows. Custom <code>.ico</code> icons are automatically converted to 256×256 PNGs for Linux. macOS (.dmg) packaging is not included yet.</p>
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { Component, AfterViewInit, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ElectronService, NodeCheckResult } from '../../shared/services/electron.service';
+import { BuildEnvStatus, ElectronService, NodeCheckResult } from '../../shared/services/electron.service';
 
 @Component({
   selector: 'app-builder-home',
@@ -13,9 +13,11 @@ import { ElectronService, NodeCheckResult } from '../../shared/services/electron
 export class BuilderHomeComponent implements OnInit, AfterViewInit {
   private electron = inject(ElectronService);
   nodeStatus: NodeCheckResult | null = null;
+  buildEnv: BuildEnvStatus | null = null;
 
   async ngOnInit(): Promise<void> {
-    this.nodeStatus = await this.electron.checkNode();
+    this.buildEnv = await this.electron.checkBuildEnv();
+    this.nodeStatus = this.buildEnv.node;
   }
 
   modes = [

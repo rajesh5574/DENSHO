@@ -2,7 +2,7 @@ import { Component, AfterViewInit, OnDestroy, OnInit, inject, NgZone } from '@an
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ElectronService, NodeCheckResult } from '../../shared/services/electron.service';
+import { ElectronService, BuildEnvStatus, NodeCheckResult } from '../../shared/services/electron.service';
 
 const LAST_OUTPUT_KEY = 'densho_last_output_path';
 
@@ -17,6 +17,8 @@ export class UrlModeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private electron: ElectronService = inject(ElectronService);
   nodeStatus: NodeCheckResult | null = null;
+  buildEnv: BuildEnvStatus | null = null;
+  checkingEnv = false;
   logsCopied = false;
 
   constructor(private zone: NgZone) { }
@@ -26,7 +28,21 @@ export class UrlModeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (savedOutput) {
       this.form.outputPath = savedOutput;
     }
-    this.nodeStatus = await this.electron.checkNode();
+    await this.refreshBuildEnv();
+  }
+
+  async refreshBuildEnv(): Promise<void> {
+    this.checkingEnv = true;
+    try {
+      this.buildEnv = await this.electron.checkBuildEnv();
+      this.nodeStatus = this.buildEnv.node;
+    } finally {
+      this.checkingEnv = false;
+    }
+  }
+
+  openDockerDownload(): void {
+    this.electron.openExternal('https://www.docker.com/products/docker-desktop/');
   }
 
   form = {
@@ -44,33 +60,21 @@ export class UrlModeComponent implements OnInit, AfterViewInit, OnDestroy {
     {
       id: 'windows',
       label: 'Windows',
-<<<<<<< HEAD
       icon: 'fa-brands fa-windows',
-=======
-      icon: '🪟',
->>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
       desc: 'Generates .exe installer',
       tag: '.exe'
     },
     {
       id: 'linux',
       label: 'Linux',
-<<<<<<< HEAD
       icon: 'fa-brands fa-linux',
-=======
-      icon: '🐧',
->>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
       desc: 'Generates AppImage, .deb, .rpm',
       tag: 'AppImage · deb · rpm'
     },
     {
       id: 'both',
       label: 'Both',
-<<<<<<< HEAD
       icon: 'fa-solid fa-laptop-code',
-=======
-      icon: '💻',
->>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
       desc: 'Windows + Linux in one build',
       tag: 'All platforms'
     },
@@ -99,16 +103,22 @@ export class UrlModeComponent implements OnInit, AfterViewInit, OnDestroy {
   buildLogs: string[] = [];
   iconPreview: string | null = null;
 
+  get requiresLinuxEngine(): boolean {
+    return this.form.platform === 'linux' || this.form.platform === 'both';
+  }
+
   get isFormValid(): boolean {
     const hasValidLinuxTargets =
       this.form.platform === 'windows' || this.form.linuxTargets.length > 0;
-    const nodeOk = !this.electron.isElectron || this.nodeStatus?.installed !== false;
+    const nodeOk = !this.electron.isElectron || this.form.platform === 'linux' || this.nodeStatus?.installed !== false;
+    const linuxOk = !this.electron.isElectron || !this.requiresLinuxEngine || this.buildEnv?.linuxReady === true;
     return !!(
       this.form.appName.trim() &&
       this.form.url.trim() &&
       this.form.outputPath.trim() &&
       hasValidLinuxTargets &&
-      nodeOk
+      nodeOk &&
+      linuxOk
     );
   }
 

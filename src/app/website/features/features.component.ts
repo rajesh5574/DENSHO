@@ -39,8 +39,8 @@ export class FeaturesComponent implements AfterViewInit {
     {
       number: '04',
       title: 'Production Windows & Linux Outputs',
-      desc: 'Generate standard Windows NSIS installers (.exe) with desktop and Start Menu shortcuts, alongside Linux packages in AppImage, .deb, and .rpm formats.',
-      detail: 'Targets 64-bit desktop environments with customizable installation directories and native icon integration.',
+      desc: 'Generate standard Windows NSIS installers (.exe) with desktop and Start Menu shortcuts, alongside real Linux packages in AppImage, .deb, and .rpm formats—powered natively on Linux or automatically via Docker Desktop on Windows.',
+      detail: 'Targets 64-bit desktop environments with automatic .ico-to-PNG icon conversion, valid fpm maintainer metadata, and cached container layers for fast rebuilds.',
       stat: 'Win / Linux', statLabel: 'Target outputs',
       tag: 'Distribution'
     },
