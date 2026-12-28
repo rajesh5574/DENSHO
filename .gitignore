@@ -43,3 +43,7 @@ testem.log
 .DS_Store
 Thumbs.db
 src/assets/downloads/DenshoSetup.exe
+<<<<<<< HEAD
+=======
+src/assets/downloads/DenshoSetup.exe
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487

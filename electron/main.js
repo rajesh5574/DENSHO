@@ -448,7 +448,11 @@ app.on('window-all-closed', () => {
             version: '1.0.0',
             description: `${appName} built with Densho`,
             main: 'main.js',
-            author: 'Densho User',
+            homepage: 'https://densho.app',
+            author: {
+                name: 'Densho User',
+                email: 'user@densho.app',
+            },
             devDependencies: {
                 electron: '28.3.3',
                 'electron-builder': '24.13.3',
@@ -480,10 +484,24 @@ app.on('window-all-closed', () => {
                 },
 
                 // Linux config
+<<<<<<< HEAD
                 linux: {
                     target: effectiveLinuxTargets.map((t) => ({ target: t, arch: ['x64'] })),
                     category: 'Utility',
                     ...(iconFileName ? { icon: iconFileName } : {}),
+=======
+
+                linux: {
+                    target: linuxTargets
+                        .filter(t => t !== 'AppImage')
+                        .map(t => ({ target: t, arch: ['x64'] })),
+                    category: 'Utility',
+                    icon: iconDest || undefined,
+                    maintainer: 'Densho User <user@densho.app>',
+                    vendor: 'Densho',
+                    synopsis: `${appName} — built with Densho`,
+                    description: `${appName} desktop application built with Densho`,
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
                 },
             },
         };
@@ -520,18 +538,35 @@ app.on('window-all-closed', () => {
             sendLog('> Building for Windows x64...');
         } else if (platform === 'linux') {
             buildArgs.push('--linux', '--x64');
+<<<<<<< HEAD
             sendLog(`> Building for Linux (${effectiveLinuxTargets.join(', ')})...`);
+=======
+            sendLog(`> Building for Linux (${linuxTargets.join(', ')})...`);
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
         } else if (platform === 'both') {
             buildArgs.push('--win', '--linux', '--x64');
             sendLog('> Building for Windows + Linux...');
         }
 
         await runCommand('npx', buildArgs, buildDir, sendLog);
+<<<<<<< HEAD
         if (buildCancelled) {
             throw new Error('Build cancelled by user.');
         }
 
         sendLog('> ✓ Build complete!');
+=======
+
+        sendLog('> ✓ Build complete!');
+
+        if (platform === 'windows' || platform === 'both') {
+            sendLog(`> Windows app saved to: ${outputPath}`);
+        }
+        if (platform === 'linux' || platform === 'both') {
+            sendLog(`> Linux packages saved to: ${outputPath}`);
+            sendLog(`> Formats: ${linuxTargets.join(', ')}`);
+        }
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
 
         if (platform === 'windows' || platform === 'both') {
             sendLog(`> Windows app saved to: ${outputPath}`);

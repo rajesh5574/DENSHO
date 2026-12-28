@@ -178,7 +178,11 @@
           <div class="platform-grid">
             <div class="platform-card" *ngFor="let p of platforms" [class.active]="form.platform === p.id"
               (click)="setPlatform(p.id)">
+<<<<<<< HEAD
               <i class="pc-icon" [ngClass]="p.icon"></i>
+=======
+              <div class="pc-icon">{{ p.icon }}</div>
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
               <div class="pc-body">
                 <div class="pc-label">{{ p.label }}</div>
                 <div class="pc-desc">{{ p.desc }}</div>
@@ -206,9 +210,12 @@
               </div>
             </div>
           </div>
+<<<<<<< HEAD
           <div class="form-hint" style="color:#FBD16E; margin-top:4px;">
             <i class="fa-solid fa-circle-info"></i> Building Linux targets on Windows may require WSL or a Linux build host.
           </div>
+=======
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
         </div>
 
         <!-- Window size -->

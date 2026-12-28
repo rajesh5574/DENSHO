@@ -930,7 +930,11 @@
   box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
 }
 
+<<<<<<< HEAD
 .pc-icon { font-size: 20px; width: 26px; text-align: center; color: var(--teal-bright); flex-shrink: 0; }
+=======
+.pc-icon { font-size: 22px; flex-shrink: 0; }
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
 
 .pc-body { flex: 1; }
 

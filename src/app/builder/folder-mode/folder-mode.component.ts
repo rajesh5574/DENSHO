@@ -45,21 +45,33 @@ export class FolderModeComponent implements OnInit, OnDestroy {
     {
       id: 'windows',
       label: 'Windows',
+<<<<<<< HEAD
       icon: 'fa-brands fa-windows',
+=======
+      icon: '🪟',
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
       desc: 'Generates .exe installer',
       tag: '.exe'
     },
     {
       id: 'linux',
       label: 'Linux',
+<<<<<<< HEAD
       icon: 'fa-brands fa-linux',
+=======
+      icon: '🐧',
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
       desc: 'Generates AppImage, .deb, .rpm',
       tag: 'AppImage · deb · rpm'
     },
     {
       id: 'both',
       label: 'Both',
+<<<<<<< HEAD
       icon: 'fa-solid fa-laptop-code',
+=======
+      icon: '💻',
+>>>>>>> 5e081c04666961f9419116c2343aa437e2dfc487
       desc: 'Windows + Linux in one build',
       tag: 'All platforms'
     },
