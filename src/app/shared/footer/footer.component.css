@@ -95,18 +95,18 @@
 .footer-logo-wrap {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 196px;
-  padding: 8px 14px;
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(45, 212, 191, 0.25);
-  transition: transform 0.3s, box-shadow 0.3s;
+  justify-content: flex-start;
+  width: 170px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.3s, filter 0.3s;
 }
 
 .footer-logo-wrap:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(45, 212, 191, 0.45);
+  filter: drop-shadow(0 12px 28px rgba(45, 212, 191, 0.35));
 }
 
 .footer-logo-img {
@@ -114,6 +114,7 @@
   height: auto;
   display: block;
   object-fit: contain;
+  filter: drop-shadow(0 8px 22px rgba(45, 212, 191, 0.18));
 }
 
 .footer-tagline {

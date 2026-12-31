@@ -46,28 +46,30 @@
 }
 
 .logo-wrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--border);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
-  box-shadow: 0 2px 10px rgba(13, 148, 136, 0.12);
+  background: transparent;
+  border: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s;
+  box-shadow: none;
 }
 
 .nav-logo:hover .logo-wrap {
-  transform: rotate(-4deg) scale(1.06);
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.22);
+  transform: rotate(-4deg) scale(1.08);
+  filter: drop-shadow(0 6px 14px rgba(13, 148, 136, 0.35));
 }
 
 .logo-img {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(13, 43, 40, 0.16));
 }
 
 .logo-text {

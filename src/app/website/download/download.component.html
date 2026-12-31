@@ -1,23 +1,20 @@
 <!-- ── DOWNLOAD HERO ── -->
 <section class="dl-hero">
 
-  <!-- Animated background -->
   <div class="dl-hero-bg">
     <div class="dl-orb dl-orb-1"></div>
     <div class="dl-orb dl-orb-2"></div>
-    <div class="dl-orb dl-orb-3"></div>
     <div class="dl-grid"></div>
   </div>
 
   <div class="container-xl position-relative">
-    <div class="dl-hero-inner">
+    <div class="dl-hero-grid">
 
-      <!-- Left content -->
+      <!-- Left: Messaging & Transparent Brand Mark -->
       <div class="dl-hero-left">
-
         <span class="badge-densho dl-release-badge reveal">
           <span class="dl-badge-dot"></span>
-          Release v1.0.0 · Windows &amp; Linux
+          Release v1.1.0 · Windows &amp; Linux
         </span>
 
         <h1 class="dl-hero-h1 reveal delay-1">
@@ -26,140 +23,156 @@
         </h1>
 
         <p class="dl-hero-sub reveal delay-2">
-          Choose your operating system below and download the right installer
-          for your machine—free for commercial use, no account required.
+          Package your web application into native Windows and Linux desktop
+          software—built locally, fully white-labeled, and free for commercial use.
         </p>
 
-        <!-- OS Selector -->
-        <div class="dl-os-switch reveal delay-2" role="tablist" aria-label="Select operating system">
+        <div class="dl-trust-grid reveal delay-3">
+          <div class="dl-trust-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Zero cloud uploads</span>
+          </div>
+          <div class="dl-trust-item">
+            <i class="fa-solid fa-infinity"></i>
+            <span>Unlimited builds</span>
+          </div>
+          <div class="dl-trust-item">
+            <i class="fa-solid fa-palette"></i>
+            <span>Full brand ownership</span>
+          </div>
+          <div class="dl-trust-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>EXE · AppImage · deb · rpm</span>
+          </div>
+        </div>
+
+        <a [href]="releasesPage" target="_blank" rel="noopener noreferrer" class="dl-releases-inline reveal delay-4">
+          <i class="fa-brands fa-github"></i>
+          <span>Browse all releases &amp; notes on GitHub</span>
+          <i class="fa-solid fa-arrow-up-right-from-square dl-ext-icon"></i>
+        </a>
+      </div>
+
+      <!-- Right: Unified Interactive Download Card -->
+      <div class="dl-card reveal delay-1">
+
+        <!-- Segmented OS Switcher -->
+        <div class="dlc-tabs" role="tablist" aria-label="Operating system">
           <button
             type="button"
-            class="dl-os-tab"
+            class="dlc-tab"
             [class.active]="selectedOs === 'windows'"
             (click)="selectOs('windows')"
             role="tab"
             [attr.aria-selected]="selectedOs === 'windows'">
             <i class="fa-brands fa-windows"></i>
             <span>Windows</span>
-            <small>.exe</small>
           </button>
           <button
             type="button"
-            class="dl-os-tab"
+            class="dlc-tab"
             [class.active]="selectedOs === 'linux'"
             (click)="selectOs('linux')"
             role="tab"
             [attr.aria-selected]="selectedOs === 'linux'">
             <i class="fa-brands fa-linux"></i>
             <span>Linux</span>
-            <small>AppImage · .deb · .rpm</small>
           </button>
         </div>
 
-        <!-- Linux format picker -->
-        <div class="dl-format-grid" *ngIf="selectedOs === 'linux'">
+        <!-- Card Body -->
+        <div class="dlc-body">
+
+          <!-- Windows View -->
+          <div class="dlc-pane" *ngIf="selectedOs === 'windows'">
+            <div class="dlc-file-box">
+              <div class="dlc-file-icon win">
+                <i class="fa-brands fa-windows"></i>
+              </div>
+              <div class="dlc-file-meta">
+                <strong>{{ windowsInfo.fileName }}</strong>
+                <span>{{ windowsInfo.type }} · Windows 10 / 11</span>
+              </div>
+              <span class="dlc-size-pill">{{ windowsInfo.size }}</span>
+            </div>
+
+            <ul class="dlc-highlights">
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Portable executable—runs immediately with zero setup wizard</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Builds Windows <code>.exe</code> installers natively (Node.js required)</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Supports Linux packaging automatically via Docker Desktop</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Linux View -->
+          <div class="dlc-pane" *ngIf="selectedOs === 'linux'">
+            <div class="dlc-format-list">
+              <button
+                type="button"
+                class="dlc-format-row"
+                *ngFor="let f of linuxFormats"
+                [class.active]="selectedLinuxFormat === f.id"
+                (click)="selectLinuxFormat(f.id)">
+                <span class="dfr-radio"></span>
+                <div class="dfr-info">
+                  <strong>{{ f.label }}</strong>
+                  <span>{{ f.distro }}</span>
+                </div>
+                <span class="dlc-size-pill">{{ f.size }}</span>
+              </button>
+            </div>
+
+            <div class="dlc-cmd-box">
+              <code>{{ activeLinuxFormat.installHint }}</code>
+              <button type="button" class="dlc-copy-btn" (click)="copyInstallCommand()" title="Copy install command">
+                <i class="fa-solid" [ngClass]="copiedCommand ? 'fa-check' : 'fa-copy'"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Download Button -->
           <button
             type="button"
-            class="dl-format-pill"
-            *ngFor="let f of linuxFormats"
-            [class.active]="selectedLinuxFormat === f.id"
-            (click)="selectLinuxFormat(f.id)">
-            <strong>{{ f.label }}</strong>
-            <span>{{ f.distro }}</span>
-          </button>
-        </div>
-
-        <!-- Main download button -->
-        <div class="dl-btn-wrap reveal delay-3">
-          <button
             class="dl-main-btn"
             [class.loading]="downloading"
             [class.done]="downloaded"
             (click)="startDownload()">
-
             <span class="dl-btn-idle" *ngIf="!downloading && !downloaded">
-              <span class="dl-btn-icon">
-                <i class="fa-brands" [ngClass]="selectedOs === 'windows' ? 'fa-windows' : 'fa-linux'"></i>
-              </span>
-              {{ activeButtonLabel }}
+              <i class="fa-solid fa-download"></i>
+              <span>{{ activeButtonLabel }}</span>
               <span class="dl-btn-size">{{ activeSize }}</span>
             </span>
-
             <span class="dl-btn-loading" *ngIf="downloading">
               <span class="dl-spinner"></span>
-              Preparing download...
+              Starting download...
             </span>
-
             <span class="dl-btn-done" *ngIf="downloaded">
               <i class="fa-solid fa-check"></i>
-              {{ selectedOs === 'linux' && !activeLinuxFormat.url ? 'Opened GitHub Releases' : 'Download started' }}
+              Download started
             </span>
-
           </button>
-
-          <div class="dl-linux-pending" *ngIf="selectedOs === 'linux' && !activeLinuxFormat.url">
-            <i class="fa-solid fa-circle-info"></i>
-            <span>Linux installers are built automatically via GitHub Actions when a new release tag (e.g. <code>v1.1.0</code>) is pushed.</span>
-          </div>
 
           <div class="dl-error-note" *ngIf="downloadError">
             <i class="fa-solid fa-triangle-exclamation"></i>
             <span>{{ downloadError }}</span>
           </div>
 
-          <div class="dl-sub-note">
-            <i class="fa-solid fa-shield-halved" style="color: var(--teal-bright);"></i>
-            Free for commercial use · Builds Windows (.exe) &amp; Linux (AppImage, .deb, .rpm)
-          </div>
-          <a
-            [href]="releasesPage"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="dl-sub-note dl-releases-link">
-            <i class="fa-brands fa-github"></i>
-            <span>All releases on GitHub <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:10px; margin-left:3px;"></i></span>
-          </a>
         </div>
 
-        <!-- Trust chips -->
-        <div class="dl-chips reveal delay-4">
-          <div class="dl-chip">
-            <i class="fa-solid fa-check"></i>
-            Zero cloud uploads
-          </div>
-          <div class="dl-chip">
-            <i class="fa-solid fa-check"></i>
-            White-label builds
-          </div>
-          <div class="dl-chip">
-            <i class="fa-solid fa-check"></i>
-            Unlimited projects
-          </div>
-          <div class="dl-chip">
-            <i class="fa-solid fa-check"></i>
-            Windows &amp; Linux outputs
-          </div>
+        <!-- Card Footer -->
+        <div class="dlc-footer">
+          <span><i class="fa-solid fa-circle-check"></i> Free · No account required</span>
+          <span>v1.1.0 · x64</span>
         </div>
 
-      </div>
-
-      <!-- Right: logo display -->
-      <div class="dl-hero-right reveal delay-2">
-        <div class="dl-logo-showcase">
-          <div class="dl-logo-ring dl-logo-ring-1"></div>
-          <div class="dl-logo-ring dl-logo-ring-2"></div>
-          <div class="dl-logo-ring dl-logo-ring-3"></div>
-          <div class="dl-logo-frame">
-            <img src="assets/images/logo-icon.webp"
-              alt="Densho"
-              class="dl-logo-img" />
-          </div>
-          <div class="dl-logo-glow"></div>
-        </div>
-        <div class="dl-platform-badge">
-          <i class="fa-brands" [ngClass]="selectedOs === 'windows' ? 'fa-windows' : 'fa-linux'"></i>
-          {{ activeBadge }}
-        </div>
       </div>
 
     </div>
@@ -172,40 +185,38 @@
   <div class="container-xl">
 
     <div class="section-header reveal">
-      <span class="badge-densho">Onboarding · {{ selectedOs === 'windows' ? 'Windows' : 'Linux (' + activeLinuxFormat.label + ')' }}</span>
-      <h2 class="section-h2">Up and running<br>in four steps.</h2>
+      <span class="badge-densho">Getting Started · {{ selectedOs === 'windows' ? 'Windows' : 'Linux (' + activeLinuxFormat.label + ')' }}</span>
+      <h2 class="section-h2">Up and running in four steps.</h2>
     </div>
 
     <div class="dl-steps-grid">
-      <div class="dl-step-card reveal"
-        *ngFor="let s of activeSteps; let i = index"
-        [style.transition-delay]="(i * 0.08) + 's'">
+      <div class="dl-step-card"
+        *ngFor="let s of activeSteps; trackBy: trackByStep">
         <div class="dlsc-num">{{ s.num }}</div>
         <h3 class="dlsc-title">{{ s.title }}</h3>
         <p class="dlsc-desc">{{ s.desc }}</p>
       </div>
     </div>
 
-    <div class="dl-smartscreen-note" *ngIf="selectedOs === 'windows'">
+    <div class="dl-advisory" *ngIf="selectedOs === 'windows'">
       <i class="dssn-icon fa-solid fa-shield-halved"></i>
       <div class="dssn-body">
         <strong>Windows SmartScreen Advisory</strong>
         <p>
-          The current release installer is unsigned, so Windows Defender SmartScreen
-          may display a publisher warning on first run. Select <em>"More info"</em>
-          followed by <em>"Run anyway"</em> to complete installation. Code-signed
-          releases are planned for future updates.
+          This release binary is currently unsigned, so Windows Defender SmartScreen
+          may display a publisher prompt on first launch. Select <em>"More info"</em>
+          followed by <em>"Run anyway"</em> to open Densho.
         </p>
       </div>
     </div>
 
-    <div class="dl-smartscreen-note dl-linux-note" *ngIf="selectedOs === 'linux'">
+    <div class="dl-advisory dl-advisory-linux" *ngIf="selectedOs === 'linux'">
       <i class="dssn-icon fa-brands fa-linux"></i>
       <div class="dssn-body">
-        <strong>Quick Install Command ({{ activeLinuxFormat.label }})</strong>
+        <strong>Native Linux Packaging</strong>
         <p>
-          Run <code>{{ activeLinuxFormat.installHint }}</code> in your terminal after downloading.
-          When running on Linux, Densho builds Linux apps natively with no Docker required.
+          Running Densho on Linux gives you direct native packaging for <code>AppImage</code>,
+          <code>.deb</code>, and <code>.rpm</code> targets—no Docker container required.
         </p>
       </div>
     </div>
@@ -223,9 +234,7 @@
     </div>
 
     <div class="dl-specs-grid reveal">
-      <div class="dl-spec-row"
-        *ngFor="let s of specs; let i = index"
-        [style.animation-delay]="(i * 0.04) + 's'">
+      <div class="dl-spec-row" *ngFor="let s of specs">
         <div class="dsr-label">{{ s.label }}</div>
         <div class="dsr-value">{{ s.value }}</div>
       </div>
@@ -242,37 +251,29 @@
   </div>
   <div class="container-xl position-relative">
     <div class="dl-fcta-inner reveal">
-      <div class="dl-fcta-logo-wrap">
+      <div class="dl-fcta-logo-stage">
+        <div class="dl-fcta-glow"></div>
         <img src="assets/images/logo-name.webp" alt="Densho" class="dl-fcta-logo" />
       </div>
       <h2 class="dl-fcta-h2">
         Ready to ship your next<br>desktop release?
       </h2>
       <p class="dl-fcta-sub">
-        Install once and build unlimited branded Windows &amp; Linux executables—
-        locally, reliably, and without external build servers.
+        Download once and build unlimited branded Windows &amp; Linux executables—
+        locally, transparently, and free for commercial use.
       </p>
-      <button class="dl-main-btn dl-fcta-btn"
-        [class.loading]="downloading"
-        [class.done]="downloaded"
-        (click)="startDownload()">
-        <span *ngIf="!downloading && !downloaded">
-          {{ activeButtonLabel }}
-        </span>
-        <span *ngIf="downloading" class="dl-btn-loading">
-          <span class="dl-spinner"></span>
-          Preparing download...
-        </span>
-        <span *ngIf="downloaded">
-          ✓ {{ selectedOs === 'linux' && !activeLinuxFormat.url ? 'Opened GitHub Releases' : 'Download started' }}
-        </span>
-      </button>
-      <p class="dl-error-note dl-error-center" *ngIf="downloadError">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-        <span>{{ downloadError }}</span>
-      </p>
+      <div class="dl-fcta-btns">
+        <button type="button" class="dl-fcta-btn-primary" (click)="quickDownload('windows')">
+          <i class="fa-brands fa-windows"></i>
+          <span>Windows (.exe)</span>
+        </button>
+        <button type="button" class="dl-fcta-btn-ghost" (click)="quickDownload('linux')">
+          <i class="fa-brands fa-linux"></i>
+          <span>Linux (AppImage · .deb · .rpm)</span>
+        </button>
+      </div>
       <p class="dl-fcta-note">
-        Windows 10 / 11 &amp; Linux x64 · Approx. 85–120 MB · Electron 28 Runtime · Commercial Use Allowed
+        Release v1.1.0 · x64 · Approx. 85–105 MB · Powered by Electron 28
       </p>
     </div>
   </div>
